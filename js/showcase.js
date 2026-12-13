@@ -384,19 +384,18 @@
   /* Setup (Lettering): all the outlines fade in together, slowly. Then the
      chrome (the picture, exactly as exported) fills them from left to right
      behind a soft edge, and the outlines dissolve just where it arrives, so
-     the piece ends exactly as the still. Then it bursts into depth: the word
-     becomes the front of a long tunnel of copies that shrink towards a
-     vanishing point. The word turns to face the pointer and the tunnel shoots
-     away from it, with pulses of light running down it. Under the pointer the
-     chrome melts open (on touch: a sideways drag). With no pointer it swings
-     round by itself. The SVG holds the outlines (part-lines); the picture is
-     data-draw-base. Once filled, two canvases take over from the SVG: the
-     tunnel, and the chrome on top of it. */
+     the piece ends exactly as the still. Then it gains some depth: the word
+     becomes the front of a short stack of copies. The word turns a little
+     towards the pointer and the stack leans away from it (on touch: a
+     sideways drag). With no pointer it sways by itself. The SVG holds the
+     outlines (part-lines); the picture is data-draw-base. Once filled, two
+     canvases take over from the SVG: the stack, and the chrome on top of it,
+     which is drawn once. */
   function playSetup(svg) {
     var NS = "http://www.w3.org/2000/svg";
     var base = svg.querySelector(".part-base");
     var lines = svg.querySelector(".part-lines");
-    var back = document.createElement("canvas"), ctx = back.getContext("2d");      // the tunnel
+    var back = document.createElement("canvas"), ctx = back.getContext("2d");      // the stack behind it
     var front = document.createElement("canvas"), fctx = front.getContext("2d");   // the chrome
     if (!base || !lines || !ctx || !fctx || !window.Path2D) { drawFail(); return; }
     var link = svg.closest("[data-draw]"), layer = svg.parentNode;
@@ -444,18 +443,19 @@
       .to(wash, { attr: { x: vb.x - vb.width * 0.8 }, duration: 1.3, ease: "sine.inOut" }, 1);   // starts before the outlines are fully in
 
     function deep() {
-      var COPIES = 40, TINTS = 10, ROOM = 0.3;   // ROOM: canvas margin round the word, share of its width
-      var END = 0.3;                             // size of the farthest copy
+      var COPIES = 14, TINTS = 7, ROOM = 0.16;   // ROOM: canvas margin round the word, share of its width
+      var END = 0.8;                             // size of the farthest copy
+      var MOST = 1500;                           // the stack is never drawn wider than this many pixels
       var outline = new Path2D();
       slice(lines.querySelectorAll("path")).forEach(function (p) { outline.addPath(new Path2D(p.getAttribute("d"))); });
       back.className = front.className = "draw-stack";
       layer.appendChild(back);
       layer.appendChild(front);
 
-      // Slow machines: first every other copy, then a coarser tunnel. The
+      // Slow machines: first every other copy, then a coarser stack. The
       // chrome itself always stays sharp.
       var stride = 1, coarse = 1;
-      var sprites = [], flash = null, chrome = null, cssW = 0, reach = { x: 0, y: 0 }, limit = { x: 0, y: 0 }, jobs = [];
+      var sprites = [], shown = false, cssW = 0, reach = { x: 0, y: 0 }, limit = { x: 0, y: 0 }, jobs = [];
       var work = function () { if (jobs.length) jobs.shift()(); else gsap.ticker.remove(work); };
       // `gently`: one sheet per frame, so nothing stutters
       var build = function (gently) {
@@ -463,21 +463,26 @@
         if (!w) return;
         cssW = w;
         var room = w * ROOM, dpr = Math.min(2, window.devicePixelRatio || 1);
-        [[back, Math.min(1.5, dpr) * coarse], [front, dpr]].forEach(function (a) {
+        [[back, Math.min(1.5, dpr, MOST / (w + room * 2)) * coarse], [front, dpr]].forEach(function (a) {
           var c = a[0];
           c.width = Math.round((w + room * 2) * a[1]);
           c.height = Math.round((h + room * 2) * a[1]);
           c.scale = a[1] * w / vb.width;         // its pixels per SVG unit
           c.style.cssText = "left:" + -room + "px;top:" + -room + "px;width:" + (w + room * 2) + "px;height:" + (h + room * 2) + "px";
         });
-        // The tunnel's far end aims for `reach`. No copy may pass `limit`
+        // the chrome is drawn here, once; the moving parts never touch it
+        var cw = vb.width * front.scale, ch = vb.height * front.scale;
+        fctx.imageSmoothingQuality = "high";
+        fctx.drawImage(picture, (front.width - cw) / 2, (front.height - ch) / 2, cw, ch);
+        front.style.visibility = shown ? "" : "hidden";      // not over the intro
+        // The stack's far end aims for `reach`. No copy may pass `limit`
         // (from the middle): sideways the canvas edge, up and down the piece's
         // own box, so it never runs over the caption.
         var unit = vb.width / w;
         limit.x = vb.width * (0.5 + ROOM) - 8;
         limit.y = Math.min(vb.height / 2 + vb.width * ROOM - 8, (link.offsetHeight / 2 * unit - 24) * 0.86);   // 0.86: the tilt enlarges it
-        reach.x = vb.width * 0.5;
-        reach.y = Math.max(vb.height * 0.3, Math.min(vb.width * 0.36, limit.y - vb.height * END / 2));
+        reach.x = vb.width * 0.15;
+        reach.y = Math.max(vb.height * 0.1, Math.min(vb.width * 0.12, limit.y - vb.height * END / 2));
         var css = getComputedStyle(layer);
         var get = function (name) { return css.getPropertyValue("--setup-" + name).trim(); };
         var tint = gsap.utils.interpolate([get("near"), get("mid"), get("deep"), get("far")]);
@@ -498,14 +503,14 @@
             draw(x);
           });
         };
-        var layerIn = function (colour, plain) {
+        var layerIn = function (colour) {
           return sheet(back.scale, function (x, c) {
             x.drawImage(body, 0, 0);
             x.globalCompositeOperation = "source-in";
             x.fillStyle = colour;
             x.fillRect(0, 0, c.width, c.height);
             x.globalCompositeOperation = "source-over";
-            if (!plain) x.drawImage(edge, 0, 0);
+            x.drawImage(edge, 0, 0);
           });
         };
         jobs = [function () {
@@ -516,10 +521,6 @@
         for (var i = 0; i < TINTS; i++) (function (i) {
           jobs.push(function () { sprites[i] = layerIn(tint(i / (TINTS - 1))); });
         })(i);
-        jobs.push(function () { flash = layerIn(get("flash"), true); });
-        jobs.push(function () {
-          chrome = sheet(front.scale, function (x, c) { x.imageSmoothingQuality = "high"; x.drawImage(picture, 0, 0, c.width, c.height); });
-        });
         if (gently) gsap.ticker.add(work); else while (jobs.length) jobs.shift()();
       };
       build(true);
@@ -528,20 +529,10 @@
       window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", recolour);
 
       var trail = makeTrail(COPIES, 0.013, 8);
-      var lens = { x: 0, y: 0, r: 0 }, tilt = { x: 0, y: 0 }, ramp = { v: 0 }, stir = 0;
+      var tilt = { x: 0, y: 0 }, ramp = { v: 0 }, stir = 0;
       var on = false, px = 0, py = 0, t = 0, running = false, frames = 0, slow = 0, crawl = 0;
       var clamp = gsap.utils.clamp(-1, 1);
 
-      // The pointer on the tilted word: from its middle, in SVG units.
-      // (Solves the perspective the other way round.)
-      var spot = function () {
-        var b = link.getBoundingClientRect(), m = new DOMMatrix(getComputedStyle(layer).transform);
-        var x = px - b.left - layer.offsetLeft - layer.offsetWidth / 2, y = py - b.top - layer.offsetTop - layer.offsetHeight / 2;
-        var a = m.m11 - x * m.m14, c = m.m21 - x * m.m24, e = x * m.m44 - m.m41;
-        var d = m.m12 - y * m.m14, f = m.m22 - y * m.m24, g = y * m.m44 - m.m42;
-        var det = a * f - c * d || 1, unit = vb.width / layer.offsetWidth;
-        return { x: (e * f - c * g) / det * unit, y: (a * g - e * d) / det * unit };
-      };
       // Slows a copy down near its limit, so it never hits it hard.
       var within = function (d, most) {
         most = Math.max(1, most);
@@ -552,7 +543,7 @@
 
       var tick = function (time, delta) {
         delta = Math.min(delta, 60);
-        if (!layer.offsetWidth || !chrome) return;
+        if (!layer.offsetWidth || !sprites[TINTS - 1]) return;
         if (coarse === 1 && ++frames > 6) {
           // of 20 frames, how many were slow: single hiccups don't count
           if (delta > 23) slow++;
@@ -568,70 +559,43 @@
         var soft = 1 - Math.exp(-delta / 140), go = ramp.v;
         stir *= Math.exp(-delta / 700);
 
-        // where the tunnel points (-1..1), and the word turning the other way
+        // where the stack points (-1..1), and the word turning the other way
         var nx, ny;
         if (on) {
           var b = link.getBoundingClientRect();
           nx = clamp((px - b.left - b.width / 2) / (b.width * 0.42));
           ny = clamp((py - b.top - b.height / 2) / (b.height * 0.4));
-          // right above the middle it would hide behind the word: keep it swinging
+          // right above the middle it would hide behind the word: keep it moving
           var calm = 1 - Math.min(1, Math.hypot(nx, ny) * 1.6);
-          nx += calm * 0.55 * Math.sin(t * 1.7); ny += calm * 0.75 * Math.cos(t * 1.7);
+          nx += calm * 0.5 * Math.sin(t * 0.9); ny += calm * 0.6 * Math.cos(t * 0.9);
         } else {
-          nx = 0.95 * Math.sin(t * 1.25); ny = -0.95 * Math.cos(t * 0.9);
+          nx = 0.8 * Math.sin(t * 0.7); ny = -0.8 * Math.cos(t * 0.7);
         }
         var push = 1 + stir * 0.25;
-        trail.pull(-nx * reach.x * go * push, -ny * reach.y * go, go * (1 - END) * (on ? 1 : 0.86 + 0.14 * wave(3.4)), delta);
-        tilt.x += (-ny * 20 * go - tilt.x) * soft;
-        tilt.y += (nx * 26 * go - tilt.y) * soft;
+        trail.pull(-nx * reach.x * go * push, -ny * reach.y * go, go * (1 - END), delta);
+        tilt.x += (-ny * 9 * go - tilt.x) * soft;
+        tilt.y += (nx * 12 * go - tilt.y) * soft;
         var small = Math.max(0.5, Math.min(1, cssW / 896));
         gsap.set(layer, {
           transformPerspective: cssW * 1.25,
-          rotationX: tilt.x, rotationY: tilt.y, rotation: go * 1.6 * wave(5.9),
-          x: go * small * 10 * nx, y: go * small * (8 * ny + 6 * wave(3.1)),
-          scale: 1 + go * 0.03 * wave(3.4)
+          rotationX: tilt.x, rotationY: tilt.y, rotation: go * 0.6 * wave(7.9),
+          x: go * small * 10 * nx, y: go * small * (6 * ny + 4 * wave(5.1)),
+          scale: 1 + go * 0.01 * wave(5.4)
         });
 
-        // the spot where the chrome is melted open
-        if (on) {
-          var at = spot(), near = 1 - Math.exp(-delta / 80);
-          if (lens.r < 1) { lens.x = at.x; lens.y = at.y; }     // opens where the pointer is
-          lens.x += (at.x - lens.x) * near;
-          lens.y += (at.y - lens.y) * near;
-        }
-        lens.r += ((on ? Math.max(vb.width * 0.15, 66 * vb.width / cssW) : 0) - lens.r) * soft;
         trail.step(delta);
 
-        [ctx, fctx].forEach(function (c) {
-          c.setTransform(1, 0, 0, 1, 0, 0);
-          c.clearRect(0, 0, c.canvas.width, c.canvas.height);
-        });
-        // Two pulses of light race down the tunnel, faster when stirred (but
-        // always under 3 flashes a second, the safe limit).
-        pulse = (pulse + delta / 1000 * (0.55 + stir * 0.6)) % 1;
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, back.width, back.height);
         for (var i = COPIES; i > 0; i -= stride) {              // far ones first
           var k = i / COPIES, p = trail.at(i), s = 1 - p.depth * k;
-          var gap = Math.abs((k - pulse + 1.25) % 0.5 - 0.25);
-          var img = gap < 0.028 * stride ? flash : sprites[Math.min(TINTS - 1, Math.floor(k * TINTS))];
+          var img = sprites[Math.min(TINTS - 1, Math.floor(k * TINTS))];
           var x = within(p.x * k, limit.x - vb.width * s / 2), y = within(p.y * k, limit.y - vb.height * s / 2);
           ctx.setTransform(s, 0, 0, s, back.width / 2 + x * back.scale, back.height / 2 + y * back.scale);
           ctx.drawImage(img, -img.width / 2, -img.height / 2);
         }
-        fctx.setTransform(1, 0, 0, 1, front.width / 2, front.height / 2);
-        fctx.drawImage(chrome, -chrome.width / 2, -chrome.height / 2);
-        if (lens.r > 2) {                        // a soft hole in the chrome
-          var r = lens.r * front.scale;
-          fctx.translate(lens.x * front.scale, lens.y * front.scale);
-          var hole = fctx.createRadialGradient(0, 0, r * 0.45, 0, 0, r);
-          hole.addColorStop(0, "#000"); hole.addColorStop(1, "rgba(0,0,0,0)");
-          fctx.globalCompositeOperation = "destination-out";
-          fctx.fillStyle = hole;
-          fctx.fillRect(-r, -r, r * 2, r * 2);
-          fctx.globalCompositeOperation = "source-over";
-        }
-        svg.style.visibility = "hidden";         // the canvases have taken over
+        if (!shown) { shown = true; front.style.visibility = ""; svg.style.visibility = "hidden"; }      // the canvases take over
       };
-      var pulse = 0;
 
       link.addEventListener("pointermove", function (e) {
         if (on) stir = Math.min(1.4, stir + Math.hypot(e.clientX - px, e.clientY - py) / 600);
@@ -830,52 +794,180 @@
     }
   }
 
-  /* Peace Palace (Illustrations opening): from outlines to blocks. The red
-     outline drawing traces itself in paint order (repeated windows are
-     <use> copies of one symbol, so they draw together), then the colour
-     blocks drop into place in paint order (walls first, details last) and
-     the red lines fade away, leaving the colour illustration (= the still).
-     The SVG holds both: .part-colour under .part-outline. */
+  /* Peace Palace (Illustrations opening): built like a real one. The red
+     outline drawing traces itself; the big blocks (walls, roofs) fall into it
+     from the bottom up, and the outline fades once the first ones have landed;
+     then the small parts (windows, chimneys, turrets, spires) drop in, also
+     from the bottom up. Afterwards the pointer is an x-ray: a circle that
+     shows the outline drawing inside the building (on touch: a sideways drag).
+     It passes over once by itself, as a hint.
+     The SVG holds both drawings: .part-colour under .part-outline. */
   function playPeace(svg) {
     var colour = svg.querySelector(".part-colour"), outline = svg.querySelector(".part-outline");
     if (!colour || !outline) { drawFail(); return; }
+    var NS = "http://www.w3.org/2000/svg";
     var GEOMETRY = "path,rect,circle,ellipse,polygon,polyline,line";
-    var shapes = function (g) {
-      return slice(g.querySelectorAll(GEOMETRY)).filter(function (el) { return !el.closest("clipPath,mask,pattern"); });
-    };
-    var vb = svg.viewBox.baseVal;
-    var unit = vb.width / (svg.getBoundingClientRect().width || vb.width);   // SVG units per screen px
+    var vb = svg.viewBox.baseVal, frame = svg.getBoundingClientRect();
+    var unit = vb.width / (frame.width || vb.width);       // SVG units per screen px
     var minW = (1.1 * unit).toFixed(3) + "px";
 
     var lines = [];
-    shapes(outline).forEach(function (el) {
+    slice(outline.querySelectorAll(GEOMETRY)).forEach(function (el) {
+      if (el.closest("clipPath,mask,pattern")) return;
       var len = 0;
       try { len = el.getTotalLength(); } catch (e) { len = 0; }
       if (!len) return;
       var w = getComputedStyle(el).strokeWidth;
-      el.style.strokeWidth = "max(" + w + ", " + minW + ")";   // hairlines stay visible while drawing
+      el.style.strokeWidth = "max(" + w + ", " + minW + ")";   // hairlines stay visible
       el.style.strokeDasharray = len + 1;
       el.style.strokeDashoffset = len + 1;
       lines.push(el);
     });
-    var blocks = shapes(colour);
-    gsap.set(blocks, { opacity: 0 });
+
+    /* Sort the colour drawing into things that fall as one. Every shape gets
+       its own <g> to move (some have a transform of their own), and stays at
+       its place in the paint order. */
+    var pieces = slice(colour.children).filter(function (el) { return el.tagName !== "defs"; }).map(function (el) {
+      // a wall or a roof: one filled shape (turrets and windows are symbols, <use>)
+      var solid = el.tagName !== "use" && el.tagName !== "g" && getComputedStyle(el).fill !== "none";
+      var r = el.getBoundingClientRect(), g = document.createElementNS(NS, "g");
+      colour.insertBefore(g, el);
+      g.appendChild(el);
+      return { g: [g], solid: solid, x: (r.left - frame.left) * unit, y: (r.top - frame.top) * unit, r: (r.right - frame.left) * unit, b: (r.bottom - frame.top) * unit };
+    });
+    var blocks = [], parts = [];
+    pieces.forEach(function (p) {
+      var w = p.r - p.x, h = p.b - p.y;
+      if (p.solid && w * h > 4200 && h > 24) { blocks.push(p); return; }
+      // a small shape joins the thing it touches, as long as that stays the
+      // size of a window, a chimney or a turret; long bands stay on their own
+      for (var i = w > 64 ? -1 : parts.length - 1; i >= 0; i--) {
+        var q = parts[i];
+        if (q.band || p.x > q.r + 0.5 || p.r < q.x - 0.5 || p.y > q.b + 0.5 || p.b < q.y - 0.5) continue;
+        var x = Math.min(p.x, q.x), y = Math.min(p.y, q.y), r = Math.max(p.r, q.r), b = Math.max(p.b, q.b);
+        if (r - x > 64 || b - y > 200) continue;
+        q.x = x; q.y = y; q.r = r; q.b = b;
+        q.g.push(p.g[0]);
+        return;
+      }
+      p.band = w > 64;
+      parts.push(p);
+    });
+    var upwards = function (a, b) { return b.b - a.b || a.x - b.x; };      // the lowest first
+    blocks.sort(upwards);
+    parts.sort(upwards);
+
+    gsap.set(colour.querySelectorAll(":scope > g"), { opacity: 0 });
     hideStill(svg);
 
-    var tl = gsap.timeline({ delay: 0.15, onComplete: function () { outline.remove(); } });
-    // 1. the outlines draw, in paint order
-    tl.to(lines, { strokeDashoffset: 0, duration: 0.7, ease: "power1.inOut", stagger: { amount: 1.9 } }, 0);
-    // 2. the colour blocks drop in, in paint order
-    //    (shapes with their own rotate(a cx cy) only fade: GSAP misreads that
-    //    transform and would move them out of place)
-    var step = 1.5 / Math.max(1, blocks.length - 1);
-    blocks.forEach(function (el, i) {
-      var at = 2.1 + i * step;
-      tl.to(el, { opacity: 1, duration: 0.35, ease: "power2.out" }, at);
-      if (!el.hasAttribute("transform")) tl.fromTo(el, { y: -6 }, { y: 0, duration: 0.35, ease: "power2.out" }, at);
-    });
-    // 3. the red lines fade as the colour covers them
-    tl.to(outline, { opacity: 0, duration: 0.9, ease: "power1.inOut" }, 2.9);
+    var tl = gsap.timeline({ delay: 0.15, onComplete: xray });
+    var drop = function (p, from, time, at) {
+      tl.fromTo(p.g, { y: -from }, { y: 0, duration: time, ease: "power2.in" }, at);
+      tl.to(p.g, { opacity: 1, duration: time * 0.4, ease: "none" }, at);
+    };
+    // 1. the outline draws
+    tl.to(lines, { strokeDashoffset: 0, duration: 0.7, ease: "power1.inOut", stagger: { amount: 1.5 } }, 0);
+    // 2. the big blocks fall in, one after another
+    var at = 2.1, every = 1.7 / Math.max(1, blocks.length - 1);
+    blocks.forEach(function (p, i) { drop(p, 300, 0.5, at + i * every); });
+    // the outline goes once the first blocks have landed
+    tl.to(outline, { opacity: 0, duration: 0.8, ease: "power1.inOut" }, at + 0.5 + every * 2);
+    // 3. the small parts
+    at += 1.7 + 0.3;
+    every = 2 / Math.max(1, parts.length - 1);
+    parts.forEach(function (p, i) { drop(p, 90, 0.36, at + i * every); });
+
+    /* The x-ray: a round window, filled with the page colour, with the outline
+       drawing in it. The window moves one way and the drawing the other, so
+       the lines stay exactly on the building. Only transforms change. */
+    function xray() {
+      var link = svg.closest("[data-draw]"), layer = svg.parentNode;
+      var lens = document.createElement("span"), plan = document.createElementNS(NS, "svg");
+      lens.className = "xray";
+      plan.setAttribute("viewBox", svg.getAttribute("viewBox"));
+      lines.forEach(function (el) { el.style.strokeDasharray = el.style.strokeDashoffset = ""; });
+      gsap.set(outline, { opacity: 1 });
+      plan.appendChild(outline);
+      lens.appendChild(plan);
+      layer.appendChild(lens);
+
+      var cssW = 0, size = 0;
+      var fit = function () {
+        cssW = layer.offsetWidth;
+        size = Math.round(Math.max(110, Math.min(250, cssW * 0.27)));
+        lens.style.width = lens.style.height = size + "px";
+        plan.style.width = cssW + "px";
+        plan.style.height = layer.offsetHeight + "px";
+      };
+      fit();
+      var on = false, aim = { x: 0, y: 0 }, now = { x: 0, y: 0 }, open = { v: 0 }, hint = null, ticking = false;
+      var draw = function () {
+        var x = now.x - size / 2, y = now.y - size / 2;
+        lens.style.transform = "translate3d(" + x.toFixed(2) + "px," + y.toFixed(2) + "px,0) scale(" + open.v.toFixed(3) + ")";
+        plan.style.transform = "translate3d(" + (-x).toFixed(2) + "px," + (-y).toFixed(2) + "px,0)";
+      };
+      var tick = function (time, delta) {
+        if (layer.offsetWidth !== cssW) fit();
+        var k = hint ? 1 : 1 - Math.exp(-Math.min(delta, 60) / 70);
+        now.x += (aim.x - now.x) * k;
+        now.y += (aim.y - now.y) * k;
+        draw();
+        if (!on && !hint && open.v < 0.001) { gsap.ticker.remove(tick); ticking = false; }     // nothing to show: rest
+      };
+      var run = function () { if (!ticking) { ticking = true; gsap.ticker.add(tick); } };
+      var show = function (yes) { gsap.to(open, { v: yes ? 1 : 0, duration: yes ? 0.45 : 0.3, ease: yes ? "power3.out" : "power2.in", overwrite: true }); };
+      var leave = function () { if (on) { on = false; show(false); } };
+      var item = link.closest(".reel__item");
+      var look = function (e) {
+        if (item && !item.classList.contains("is-active")) { leave(); return; }
+        var b = layer.getBoundingClientRect();
+        aim.x = e.clientX - b.left;
+        aim.y = e.clientY - b.top - (e.pointerType === "touch" ? size * 0.6 : 0);       // above the finger
+        if (hint) { hint.kill(); hint = null; }
+        if (on) return;
+        on = true;
+        if (open.v < 0.05) { now.x = aim.x; now.y = aim.y; }       // opens where the pointer is
+        show(true);
+        run();
+      };
+      /* Touch: a swipe turns the carousel, so the x-ray opens when a finger
+         rests on the building, and then follows it until it lifts. */
+      var hold = 0, held = false, touch = false, x0 = 0, y0 = 0;
+      link.addEventListener("pointerdown", function (e) {
+        touch = e.pointerType === "touch";
+        held = false;
+        clearTimeout(hold);
+        if (!touch) return;
+        x0 = e.clientX; y0 = e.clientY;
+        hold = setTimeout(function () { held = true; look(e); }, 260);
+      });
+      link.addEventListener("pointermove", function (e) {
+        if (e.pointerType !== "touch") { look(e); return; }
+        if (held) { e.stopPropagation(); look(e); }              // not a swipe
+        else if (Math.abs(e.clientX - x0) + Math.abs(e.clientY - y0) > 10) clearTimeout(hold);
+      });
+      link.addEventListener("touchmove", function (e) { if (held && e.cancelable) e.preventDefault(); }, { passive: false });
+      link.addEventListener("pointerup", function (e) { clearTimeout(hold); if (held) e.stopPropagation(); });
+      link.addEventListener("contextmenu", function (e) { if (touch) e.preventDefault(); });
+      link.addEventListener("click", function (e) {              // lifting the finger is not a tap
+        if (!held) return;
+        held = false;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+      }, true);
+      link.addEventListener("pointerleave", leave);
+      link.addEventListener("pointercancel", function () { clearTimeout(hold); leave(); });
+
+      // once by itself: from the tower across to the right wing
+      var h = layer.offsetHeight;
+      aim.x = now.x = cssW * 0.1; aim.y = now.y = h * 0.4;
+      draw();
+      hint = gsap.timeline({ delay: 0.4, onComplete: function () { hint = null; } })
+        .call(function () { show(true); run(); })
+        .to(aim, { x: cssW * 0.86, duration: 3.2, ease: "sine.inOut" }, 0.3)
+        .to(aim, { y: h * 0.74, duration: 1.7, ease: "sine.inOut" }, 0.3)          // down the tower first, so it stays on the building
+        .call(function () { show(false); }, null, 3.4);
+    }
   }
 
   // The stills under a drawing stay see-through for good (the drawing is the piece now).
@@ -899,7 +991,29 @@
     var step = 1;            // page scroll per piece, px
     var active = -1;
 
+    /* data-loop: the row has no ends. Copies of the two pieces from the
+       other end stand at each side; going past the last piece slides
+       onto a copy, then the page jumps to the real one, which looks the same. */
+    var edge = reel.hasAttribute("data-loop") && n > 2 ? 2 : 0;
+    var shift = 0;           // how far the row is moved on from the page scroll, in pieces
+    var turning = false;     // sliding past an end
+    var copy = function (item) {
+      var li = item.cloneNode(true), link = li.querySelector(".reel__link"), box = document.createElement("div");
+      li.classList.remove("is-active");
+      li.setAttribute("aria-hidden", "true");
+      box.className = link.className;
+      slice(link.querySelectorAll("img")).forEach(function (img) { img.alt = ""; box.appendChild(img); });
+      link.parentNode.replaceChild(box, link);
+      return li;
+    };
+    var before = edge ? items.slice(-edge).map(copy) : [];
+    var after = edge ? items.slice(0, edge).map(copy) : [];
+    before.forEach(function (li) { track.insertBefore(li, items[0]); });
+    after.forEach(function (li) { track.appendChild(li); });
+    var all = before.concat(items, after);     // piece i is all[i + edge]
+
     if (controls) controls.hidden = false;
+    if (count) count.hidden = false;
 
     // Pin: the wrap gets its height from --n, and one snap marker per piece.
     wrap.classList.add("reel-wrap--pin");
@@ -934,7 +1048,7 @@
     }
 
     var measure = function () {
-      centres = items.map(function (it) { return it.offsetLeft + it.offsetWidth / 2; });
+      centres = all.map(function (it) { return it.offsetLeft + it.offsetWidth / 2; });
       step = n > 1 ? marks[1].offsetTop - marks[0].offsetTop : 1;
     };
 
@@ -953,25 +1067,23 @@
       if (active > -1) items[active].classList.remove("is-active");
       active = i;
       items[i].classList.add("is-active");
-      if (count) count.textContent = pad(i + 1) + " / " + pad(n);
-      if (prev) prev.disabled = i === 0;
-      if (next) next.disabled = i === n - 1;
+      if (count) count.innerHTML = '<span class="reel-count__now">' + pad(i + 1) + "</span> / " + pad(n);
+      if (prev) prev.disabled = !edge && i === 0;
+      if (next) next.disabled = !edge && i === n - 1;
     };
 
     var update = function () {
       if (!reel.clientWidth || !centres.length) return;    // category hidden
-      var p = progress();
-      var k = Math.min(Math.floor(p), n - 2);
+      var p = progress() + shift + edge;                   // place in the row, copies included
+      var k = clamp(Math.floor(p), 0, Math.max(0, all.length - 2));
       var centre = n > 1 ? centres[k] + (p - k) * (centres[k + 1] - centres[k]) : centres[0];
       track.style.transform = "translate3d(" + (-(centre - reel.clientWidth / 2)).toFixed(1) + "px,0,0)";
-      var gap = n > 1 ? centres[1] - centres[0] : 1;
-      centres.forEach(function (c, i) {
-        var f = Math.max(0, 1 - Math.abs(c - centre) / gap);
-        items[i].style.setProperty("--f", f.toFixed(3));
+      all.forEach(function (it, i) {
+        it.style.setProperty("--f", Math.max(0, 1 - Math.abs(i - p)).toFixed(3));
         // shrink toward the middle, so the side pieces stay in view
-        items[i].style.setProperty("--o", c < centre ? "100%" : "0%");
+        it.style.setProperty("--o", centres[i] < centre ? "100%" : "0%");
       });
-      setActive(Math.round(p));
+      setActive((Math.round(p) - edge + n) % n);
     };
 
     var heading = -1;      // piece a glide is on its way to, or -1
@@ -995,14 +1107,54 @@
       glideTo(spotOf(i), function () { heading = -1; landed = Date.now(); });
     };
 
-    if (prev) prev.addEventListener("click", function () { goTo(active - 1); });
-    if (next) next.addEventListener("click", function () { goTo(active + 1); });
+    // Past an end of a looping row: slide onto the copy, then swap to the real one.
+    var turn = function (dir) {
+      var to = dir < 0 ? n - 1 : 0;
+      var land = function () {
+        shift = 0;
+        turning = false;
+        window.scrollTo({ top: spotOf(to), behavior: "instant" });
+        update();
+        landed = Date.now();
+      };
+      stopGlide();
+      heading = -1;
+      if (!animate()) { land(); return; }
+      turning = true;
+      var o = { v: 0 };
+      gsap.to(o, {
+        v: (dir < 0 ? -1 : n) - progress(),
+        duration: 1.2,
+        ease: "power2.inOut",
+        onUpdate: function () { shift = o.v; update(); },
+        onComplete: land
+      });
+    };
+    var go = function (dir) {
+      if (turning) return;
+      var to = active + dir;
+      if (edge && (to < 0 || to > n - 1)) turn(dir);
+      else goTo(to);
+    };
+
+    if (prev) prev.addEventListener("click", function () { go(-1); });
+    if (next) next.addEventListener("click", function () { go(1); });
+
+    // Tabbing to a link in a piece that is not in the middle brings it there.
+    reel.addEventListener("focusin", function (e) {
+      var i = items.indexOf(e.target.closest(".reel__item"));
+      if (i > -1 && i !== active && e.target.matches(":focus-visible")) goTo(i);
+    });
 
     reel.addEventListener("keydown", function (e) {
       var to = null;
-      if (e.key === "ArrowLeft") to = active - 1;
-      else if (e.key === "ArrowRight") to = active + 1;
-      else if (e.key === "Home") to = 0;
+      if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+        e.preventDefault();
+        go(e.key === "ArrowLeft" ? -1 : 1);
+        return;
+      }
+      if (turning) return;
+      if (e.key === "Home") to = 0;
       else if (e.key === "End") to = n - 1;
       if (to === null) return;
       e.preventDefault();
@@ -1011,7 +1163,10 @@
 
     // Sideways trackpad / shift+wheel: scroll the page instead. One slot
     // width of sideways movement = one piece.
-    var perPx = function () { return step / ((centres[1] - centres[0]) || 1); };
+    var perPx = function () {
+      var k = clamp(Math.floor(progress()), 0, Math.max(0, n - 2)) + edge;
+      return step / ((centres[k + 1] - centres[k]) || 1);
+    };
     reel.addEventListener("wheel", function (e) {
       var dx = e.deltaX || (e.shiftKey ? e.deltaY : 0);
       if (!dx || Math.abs(dx) <= Math.abs(e.shiftKey ? 0 : e.deltaY)) return;
@@ -1050,19 +1205,27 @@
     reel.addEventListener("pointercancel", endDrag);
 
     // Clicking a side piece brings it to the middle (a swipe that ends on a
-    // piece does nothing). The middle piece has no click.
+    // piece does nothing). The middle piece has no click, unless it is a link
+    // to its full size: that one must not see the other clicks, hence capture.
     reel.addEventListener("click", function (e) {
       var item = e.target.closest(".reel__item");
       if (!item) return;
+      var i = all.indexOf(item) - edge;
+      if (!dragged && !turning && i === active) return;
+      e.preventDefault();
+      e.stopPropagation();
       if (dragged) { dragged = false; return; }
-      if (!item.classList.contains("is-active")) goTo(items.indexOf(item));
-    });
+      if (turning) return;
+      if (i < 0) turn(-1);
+      else if (i > n - 1) turn(1);
+      else goTo(i);
+    }, true);
 
     // Scrolling stopped: inside the pinned stretch, glide to the nearest
     // piece. Stopping a little above the first one pulls the carousel in;
     // past the last one the page is free, so you can always scroll on.
     this.settle = function () {
-      if (!reel.clientWidth || n < 2) return;
+      if (!reel.clientWidth || n < 2 || turning) return;
       var raw = (headerH() - wrap.getBoundingClientRect().top) / step;
       if (raw < -0.4 || raw > n - 1) return;
       var to = clamp(Math.round(raw), 0, n - 1);
@@ -1074,6 +1237,7 @@
     // to leave the wheel to the page (not pinned, or resting at either end).
     this.wheelTarget = function (dy) {
       if (!reel.clientWidth || n < 2) return false;
+      if (turning) return null;
       var raw = (headerH() - wrap.getBoundingClientRect().top) / step;
       var cur = heading > -1 ? heading : raw;
       if (heading > -1 && (dy > 0 ? heading === n - 1 : heading === 0)) return null;

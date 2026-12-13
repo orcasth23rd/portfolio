@@ -2212,14 +2212,27 @@ html:has(.lightbox[open]) { overflow: hidden; }
   :root:not([data-theme="light"]) .draw-layer { --west-fill: #fff; --west-line: #156cea; --west-body: #000; --west-near: #64ff00; --west-mid: #05c9ce; --west-far: #156cea; }
 }
 :root[data-theme="dark"] .draw-layer { --west-fill: #fff; --west-line: #156cea; --west-body: #000; --west-near: #64ff00; --west-mid: #05c9ce; --west-far: #156cea; }
-/* Setup's tunnel: its colours from the front to the far end (fading into the
-   page), the line round each copy, and the pulses of light */
-.draw-layer { --setup-edge: rgba(255, 255, 255, 0.55); --setup-flash: #ff5fc4; --setup-near: #1c2f86; --setup-mid: #3f6fe8; --setup-deep: #7cc9f0; --setup-far: #dfe9f7; }
+/* Setup's stack: its colours from the front copy to the farthest, and the line
+   round each copy */
+.draw-layer { --setup-edge: rgba(255, 255, 255, 0.55); --setup-near: #1c2f86; --setup-mid: #3f6fe8; --setup-deep: #7cc9f0; --setup-far: #dfe9f7; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .draw-layer { --setup-edge: rgba(0, 0, 0, 0.55); --setup-flash: #b9ffe9; --setup-near: #ff6fd0; --setup-mid: #7a4dff; --setup-deep: #2340b8; --setup-far: #131a33; }
+  :root:not([data-theme="light"]) .draw-layer { --setup-edge: rgba(0, 0, 0, 0.55); --setup-near: #ff6fd0; --setup-mid: #7a4dff; --setup-deep: #2340b8; --setup-far: #131a33; }
 }
-:root[data-theme="dark"] .draw-layer { --setup-edge: rgba(0, 0, 0, 0.55); --setup-flash: #b9ffe9; --setup-near: #ff6fd0; --setup-mid: #7a4dff; --setup-deep: #2340b8; --setup-far: #131a33; }
+:root[data-theme="dark"] .draw-layer { --setup-edge: rgba(0, 0, 0, 0.55); --setup-near: #ff6fd0; --setup-mid: #7a4dff; --setup-deep: #2340b8; --setup-far: #131a33; }
 .draw-stack { position: absolute; max-width: none; }
+/* Peace Palace: the x-ray window onto its outline drawing (showcase.js) */
+.xray {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--bg);
+  box-shadow: 0 0 0 1.5px var(--text-primary);
+  transform: scale(0);
+  will-change: transform;
+}
+.draw-layer .xray svg { max-width: none; transform-origin: 0 0; will-change: transform; }
 /* Pyramide: its ten triangles, stacked in depth behind the word */
 .pyr-stage,
 .pyr-pile { position: absolute; inset: 0; }
@@ -2242,8 +2255,9 @@ html:has(.lightbox[open]) { overflow: hidden; }
 .cat__feature-link--word img { width: calc(min(100%, 62rem, var(--feature-h) * 874 / 436) * 0.904); }
 /* A single long tag (West) takes the full width, as far as the height allows. */
 .cat__feature-link--wide img { width: min(100%, 72rem, var(--feature-h) * 1400 / 535); }
-/* Pyramide, Setup and West react to a sideways drag on touch; up and down still scrolls. */
+/* Pyramide, Setup, West and Peace Palace react to a sideways drag on touch; up and down still scrolls. */
 [data-draw-play="pyramide"],
+[data-draw-play="peace"],
 [data-draw-play="setup"],
 [data-draw-play="west"] { touch-action: pan-y pinch-zoom; }
 /* On phones the word is far wider than tall: let the stage hug it. */
@@ -2309,8 +2323,7 @@ html:has(.lightbox[open]) { overflow: hidden; }
 @keyframes reel-in {
   from { transform: scale(0.82); opacity: 0.35; }
 }
-/* Carousel top row: category links on the left, arrows and counter on the
-   right (they drop to a line of their own when there is no room). */
+/* Carousel top row: the counter in the middle (or the category links). */
 .reel-head {
   display: flex;
   flex-wrap: wrap;
@@ -2321,8 +2334,6 @@ html:has(.lightbox[open]) { overflow: hidden; }
   margin-bottom: clamp(1rem, 3vw, 2rem);
   border-top: 1px solid var(--line);
 }
-.reel-controls { margin-left: auto; }
-
 /* Category links: plain text like the header nav, dots between, the
    current one in the accent blue, the others grey and underlined on hover.
    Each one goes to its category's opening piece. */
@@ -2362,17 +2373,29 @@ html:has(.lightbox[open]) { overflow: hidden; }
   .reel-cats a + a::before { margin-inline: 0.5rem; }
 }
 
-.reel-controls { display: flex; align-items: center; gap: 0.75rem; }
-.reel-controls[hidden] { display: none; }
+/* The arrows sit at the two sides, level with the middle of the piece and out
+   over its blurred neighbours, so they never cover the piece itself. */
+.reel-frame { position: relative; }
+.reel-controls .reel-btn {
+  position: absolute;
+  z-index: 1;
+  top: calc(0.5rem + var(--reel-h) / 2);      /* 0.5rem: the row's own padding */
+  transform: translateY(-50%);
+}
+.reel-controls { --out: max(50% - 50vw + clamp(0.75rem, 3vw, 2.5rem), -8rem); }
+.reel-controls [data-reel-prev] { left: var(--out); }
+.reel-controls [data-reel-next] { right: var(--out); }
+.reel-controls[hidden],
+.reel-count[hidden] { display: none; }
 .reel-btn {
   display: inline-grid;
   place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
+  width: 3rem;
+  height: 3rem;
   padding: 0;
-  border: 1px solid var(--line);
+  border: 1.5px solid var(--text-secondary);
   border-radius: 50%;
-  background: transparent;
+  background: var(--bg);
   color: var(--text-primary);
   cursor: pointer;
   transition: border-color 0.2s var(--ease), opacity 0.2s var(--ease);
@@ -2380,13 +2403,16 @@ html:has(.lightbox[open]) { overflow: hidden; }
 .reel-btn svg { width: 1.15rem; height: 1.15rem; }
 .reel-btn:hover:not(:disabled) { border-color: var(--ink); }
 .reel-btn:disabled { opacity: 0.3; cursor: default; }
+.reel-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .reel-count {
-  min-width: 5.5ch;
+  margin: 0 auto;
   text-align: center;
   font-size: var(--fs-sm);
-  font-weight: 600;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
 }
+.reel-count__now { font-size: 1.5em; font-weight: 700; color: var(--accent); }
 
 .reel {
   position: relative;            /* offsetLeft of the pieces is measured from here */
@@ -2422,6 +2448,8 @@ html:has(.lightbox[open]) { overflow: hidden; }
   height: var(--reel-h);
   border-radius: var(--radius-md);
 }
+/* a print keeps its paper edge, also when it is as white as the page */
+.reel__link--print img { border-radius: 0; box-shadow: 0 0 0 1px var(--line); }
 .reel .piece-cap { min-height: 3.6rem; }
 
 /* Live carousel */
@@ -2499,4 +2527,70 @@ html:has(.lightbox[open]) { overflow: hidden; }
   }
   .design-gallery--live .reel__link { filter: none; }
   .placeholder-row { grid-template-columns: 1fr minmax(0, var(--slot)) 1fr; }
+}
+
+/* The big carousel (Illustrations & Posters): the Peace Palace is its first
+   piece. Every piece is as tall as the screen allows and as wide as its own
+   artwork (--ar, set on the piece), so the next ones sit right beside it and
+   run off both edges of the screen. No blur or edge fade: cheap to move at
+   this size, and the falling blocks are not cut off at the top. */
+.reel-wrap--big {
+  --reel-h: clamp(14rem, calc(100vh - var(--header-h, 3rem) - 6.25rem), 80rem);
+  --reel-h: clamp(14rem, calc(100svh - var(--header-h, 3rem) - 6.25rem), 80rem);
+  --max-w: calc(100vw - 10rem);                /* room for the arrows */
+  --side: 0.72;
+  --dim: 0.45;
+  margin-top: 0;
+  scroll-margin-top: var(--header-h, 3rem);
+}
+.reel-wrap--big:focus { outline: none; }
+.reel-wrap--big .reel-head { padding-top: 0; margin-bottom: 0.25rem; border-top: 0; }
+.reel-wrap--big .reel-controls { --out: calc(50% - 50vw + clamp(0.75rem, 3vw, 2.5rem)); }
+.reel-wrap--big.reel-wrap--pin .reel { overflow: visible; }      /* the gallery clips the sides */
+.design-gallery--live .reel-wrap--big .reel { -webkit-mask-image: none; mask-image: none; }
+.design-gallery--live .reel-wrap--big .reel__link { filter: none; will-change: transform, opacity; }
+.reel-wrap--big .reel__item { flex-basis: min(var(--reel-h) * var(--ar, 1), var(--max-w)); min-width: 0; }
+.reel-wrap--big .reel__fig { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+.reel-wrap--big .reel__link img { width: 100%; height: auto; }
+/* the Peace Palace has an empty edge all round in its file: let that edge hang
+   over, so the building itself fills the height */
+.reel-wrap--big .reel__item--bleed .reel__link img { flex: none; width: 104.5%; max-width: none; max-height: none; }
+.reel-wrap--big a.reel__link { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+.reel-wrap--big a.reel__link:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.reel-wrap--big .is-active a.reel__link { cursor: zoom-in; }
+/* title and line side by side, which leaves the height to the piece */
+.reel-wrap--big .piece-cap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  justify-self: center;
+  gap: 0 0.75rem;
+  width: max-content;
+  max-width: 92vw;
+  min-height: 0;
+}
+@media (max-width: 1000px) {
+  /* tablets: the caption can take two lines, and upright screens are limited
+     by their width, so the row need not be taller than its tallest print */
+  .reel-wrap--big {
+    --reel-h: clamp(14rem, min(100vh - var(--header-h, 3rem) - 8.5rem, (100vw - 10rem) / 0.8), 80rem);
+    --reel-h: clamp(14rem, min(100svh - var(--header-h, 3rem) - 8.5rem, (100vw - 10rem) / 0.8), 80rem);
+  }
+}
+@media (max-width: 760px) {
+  /* phones: the arrows move up beside the counter, so a piece can be almost
+     as wide as the screen */
+  .reel-wrap--big {
+    --reel-h: clamp(12rem, min(100vh - var(--header-h, 3rem) - 12rem, 94vw), 40rem);
+    --reel-h: clamp(12rem, min(100svh - var(--header-h, 3rem) - 12rem, 94vw), 40rem);
+    --max-w: 90vw;
+    --side: 0.85;
+    --dim: 0.6;
+  }
+  .reel-wrap--big .reel-head { min-height: 3rem; margin-bottom: 0.75rem; }
+  .reel-wrap--big .reel-controls { --out: 0px; }
+  .reel-wrap--big .reel-controls .reel-btn { top: -2.25rem; }
+  .reel-wrap--big .reel__track { --gap: 0.75rem; }
+  .reel-wrap--big .piece-cap { display: grid; width: auto; max-width: 100%; min-height: 4.5rem; align-content: start; }
 }

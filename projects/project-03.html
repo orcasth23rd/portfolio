@@ -65,22 +65,18 @@
         <div class="reel-wrap">
           <div class="reel-stage">
           <div class="reel-head">
-            <nav class="reel-cats" aria-label="Categories">
-              <a href="#logos-opening" aria-current="true">Logos</a>
-              <a href="#lettering-opening">Lettering</a>
-              <a href="#illustrations-opening">Illustrations &amp; Posters</a>
-            </nav>
+            <p class="reel-count" aria-hidden="true" hidden><span class="reel-count__now">01</span> / 14</p>
+          </div>
+
+          <div class="reel-frame">
             <div class="reel-controls" hidden>
               <button class="reel-btn" type="button" data-reel-prev aria-label="Previous logo">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
               </button>
-              <span class="reel-count" aria-hidden="true">01 / 14</span>
               <button class="reel-btn" type="button" data-reel-next aria-label="Next logo">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
               </button>
             </div>
-          </div>
-
           <div class="reel" role="region" aria-roledescription="carousel" aria-label="More logos" tabindex="0">
             <ol class="reel__track">
               <li class="reel__item">
@@ -204,6 +200,7 @@
               </li>
             </ol>
           </div>
+          </div>
           <div class="reel-next">
             <a class="btn btn--outline" href="#lettering-opening">Next: Lettering <span aria-hidden="true">→</span></a>
           </div>
@@ -260,13 +257,6 @@
         </div>
 
         <div class="reel-wrap">
-          <div class="reel-head">
-            <nav class="reel-cats" aria-label="Categories">
-              <a href="#logos-opening">Logos</a>
-              <a href="#lettering-opening" aria-current="true">Lettering</a>
-              <a href="#illustrations-opening">Illustrations &amp; Posters</a>
-            </nav>
-          </div>
           <div class="reel-next">
             <a class="btn btn--outline" href="#illustrations-opening">Next: Illustrations &amp; Posters <span aria-hidden="true">→</span></a>
           </div>
@@ -281,28 +271,122 @@
           <h2 class="section-title" id="illustrations-title" tabindex="-1">Illustrations &amp; Posters</h2>
         </header>
 
-        <figure class="cat__feature" id="illustrations-opening">
-          <a class="cat__feature-link" href="../assets/images/design/peace-full.webp" data-zoom data-caption="Peace Palace" data-draw="../assets/images/design/peace-draw.svg" data-draw-play="peace">
-            <img src="../assets/images/design/peace.webp" srcset="../assets/images/design/peace.webp 1400w, ../assets/images/design/peace-full.webp 2089w" sizes="(max-width: 760px) 90vw, 60vw" alt="Vector illustration of the Peace Palace in The Hague: brick facade, grey slate roof, a tall clock tower on the left and a smaller spire in the middle." width="1400" height="1172" loading="lazy" decoding="async" />
-          </a>
-          <figcaption class="piece-cap">
-            <span class="piece-cap__title">Peace Palace</span>
-            <span class="piece-cap__desc">The Peace Palace in The Hague, drawn in outlines, then built up in blocks of colour</span>
-          </figcaption>
-        </figure>
-
-        <div class="reel-wrap">
+        <div class="reel-wrap reel-wrap--big" id="illustrations-opening">
+          <div class="reel-stage">
           <div class="reel-head">
-            <nav class="reel-cats" aria-label="Categories">
-              <a href="#logos-opening">Logos</a>
-              <a href="#lettering-opening">Lettering</a>
-              <a href="#illustrations-opening" aria-current="true">Illustrations &amp; Posters</a>
-            </nav>
+            <p class="reel-count" aria-hidden="true" hidden><span class="reel-count__now">01</span> / 12</p>
           </div>
-          <div class="placeholder-row" aria-hidden="true">
-            <div class="placeholder placeholder--side"></div>
-            <div class="placeholder placeholder--middle">Carousel</div>
-            <div class="placeholder placeholder--side"></div>
+
+          <div class="reel-frame">
+            <div class="reel-controls" hidden>
+              <button class="reel-btn" type="button" data-reel-prev aria-label="Previous piece">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+              </button>
+              <button class="reel-btn" type="button" data-reel-next aria-label="Next piece">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+          <div class="reel" role="region" aria-roledescription="carousel" aria-label="Illustrations and posters" tabindex="0" data-loop>
+            <ol class="reel__track">
+              <li class="reel__item reel__item--bleed" style="--ar: 1.1945">
+                <figure class="reel__fig">
+                  <a class="reel__link" href="../assets/images/design/peace-full.webp" draggable="false" data-zoom data-caption="Peace Palace" data-draw="../assets/images/design/peace-draw.svg" data-draw-play="peace">
+                    <img src="../assets/images/design/peace.webp" srcset="../assets/images/design/peace.webp 1400w, ../assets/images/design/peace-full.webp 2089w" sizes="(max-width: 760px) 90vw, min(calc((100vh - 10rem) * 1.1945), 88vw)" alt="Vector illustration of the Peace Palace in The Hague: brick facade, grey slate roof, a tall clock tower on the left and a smaller spire in the middle." width="1400" height="1172" loading="lazy" decoding="async" />
+                  </a>
+                  <figcaption class="piece-cap"><span class="piece-cap__title">Peace Palace</span><span class="piece-cap__desc">The Peace Palace in The Hague, drawn in outlines, then built up in blocks of colour</span></figcaption>
+                </figure>
+              </li>
+              <li class="reel__item" style="--ar: 1.1794">
+                <figure class="reel__fig">
+                  <div class="reel__link">
+                    <img src="../assets/images/design/crest-colour.webp" srcset="../assets/images/design/crest-colour.webp 1400w, ../assets/images/design/crest-colour-full.webp 2097w" sizes="(max-width: 760px) 90vw, min(calc((100vh - 10rem) * 1.1794), 88vw)" alt="Coat of arms in colour: a shield with a palm tree, a skull and a camel under a gold crown, framed by red flags and crossed swords, with the banner West Nomadic Pirates." width="1400" height="1187" loading="lazy" decoding="async" />
+                  </div>
+                  <figcaption class="piece-cap"><span class="piece-cap__title">Crest</span><span class="piece-cap__desc">Coat of arms for West Nomadic Pirates</span></figcaption>
+                </figure>
+              </li>
+              <li class="reel__item" style="--ar: 1.1794">
+                <figure class="reel__fig">
+                  <div class="reel__link">
+                    <img src="../assets/images/design/crest-grey.webp" srcset="../assets/images/design/crest-grey.webp 1400w, ../assets/images/design/crest-grey-full.webp 2097w" sizes="(max-width: 760px) 90vw, min(calc((100vh - 10rem) * 1.1794), 88vw)" alt="The same coat of arms in greys, with white banners." width="1400" height="1187" loading="lazy" decoding="async" />
+                  </div>
+                  <figcaption class="piece-cap"><span class="piece-cap__title">Crest, grey</span><span class="piece-cap__desc">The same coat of arms without colour</span></figcaption>
+                </figure>
+              </li>
+              <li class="reel__item" style="--ar: 0.8000">
+                <figure class="reel__fig">
+                  <div class="reel__link reel__link--print">
+                    <img src="../assets/images/design/crest-colourways.webp" srcset="../assets/images/design/crest-colourways-full.webp 1080w" sizes="(max-width: 760px) 90vw, min(calc((100vh - 10rem) * 0.8000), 88vw)" alt="Six small versions of the crest on black: grey, full colour, violet and plain black and white." width="1080" height="1350" loading="lazy" decoding="async" />
+                  </div>
+                  <figcaption class="piece-cap"><span class="piece-cap__title">Crest colourways</span><span class="piece-cap__desc">Six versions of the crest on black</span></figcaption>
+                </figure>
+              </li>
+              <li class="reel__item" style="--ar: 0.8000">
+                <figure class="reel__fig">
+                  <div class="reel__link reel__link--print">
+                    <img src="../assets/images/design/nomadic-pirates.webp" srcset="../assets/images/design/nomadic-pirates.webp 800w, ../assets/images/design/nomadic-pirates-full.webp 1080w" sizes="(max-width: 760px) 90vw, min(calc((100vh - 10rem) * 0.8000), 88vw)" alt="Print in dusty violet and green: two versions of the crest and the Gateway mark over a collage of veiled figures and camouflage texture." width="800" height="1000" loading="lazy" decoding="async" />
+                  </div>
+                  <figcaption class="piece-cap"><span class="piece-cap__title">West Nomadic Pirates</span><span class="piece-cap__desc">Print with the crest over a layered, worn collage</span></figcaption>
+                </figure>
+              </li>
+              <li class="reel__item" style="--ar: 0.8000">
+                <figure class="reel__fig">
+                  <div class="reel__link reel__link--print">
+                    <img src="../assets/images/design/nomadic-pirates-teal.webp" srcset="../assets/images/design/nomadic-pirates-teal.webp 800w, ../assets/images/design/nomadic-pirates-teal-full.webp 1080w" sizes="(max-width: 760px) 90vw, min(calc((100vh - 10rem) * 0.8000), 88vw)" alt="Print in teal and grey: a large crest and the Gateway mark over a collage of veiled figures and camouflage texture." width="800" height="1000" loading="lazy" decoding="async" />
+                  </div>
+                  <figcaption class="piece-cap"><span class="piece-cap__title">West Nomadic Pirates, teal</span><span class="piece-cap__desc">Second version with a larger crest</span></figcaption>
+                </figure>
+              </li>
+              <li class="reel__item" style="--ar: 0.8000">
+                <figure class="reel__fig">
+                  <div class="reel__link reel__link--print">
+                    <img src="../assets/images/design/nomad-collage.webp" srcset="../assets/images/design/nomad-collage-full.webp 1080w" sizes="(max-width: 760px) 90vw, min(calc((100vh - 10rem) * 0.8000), 88vw)" alt="Print of two veiled figures in pure black and white, with a lilac crest in front of them and a smaller blue one above." width="1080" height="1350" loading="lazy" decoding="async" />
+                  </div>
+                  <figcaption class="piece-cap"><span class="piece-cap__title">Nomads</span><span class="piece-cap__desc">High-contrast print with the crest in lilac</span></figcaption>
+                </figure>
+              </li>
+              <li class="reel__item" style="--ar: 1.0000">
+                <figure class="reel__fig">
+                  <div class="reel__link reel__link--print">
+                    <img src="../assets/images/design/gateway.webp" srcset="../assets/images/design/gateway-full.webp 1080w" sizes="(max-width: 760px) 90vw, min(calc((100vh - 10rem) * 1.0000), 88vw)" alt="Print of a veiled man sitting in the desert dunes with a camel caravan behind him, in faded violet, under sprawling chrome lettering." width="1080" height="1080" loading="lazy" decoding="async" />
+                  </div>
+                  <figcaption class="piece-cap"><span class="piece-cap__title">The Gateway</span><span class="piece-cap__desc">Desert print with chrome lettering</span></figcaption>
+                </figure>
+              </li>
+              <li class="reel__item" style="--ar: 0.7071">
+                <figure class="reel__fig">
+                  <div class="reel__link reel__link--print">
+                    <img src="../assets/images/design/lara-poster.webp" srcset="../assets/images/design/lara-poster.webp 990w, ../assets/images/design/lara-poster-full.webp 1838w" sizes="(max-width: 760px) 90vw, min(calc((100vh - 10rem) * 0.7071), 88vw)" alt="Print on black: Lara Croft in blue with two crossed pistols inside an oval, under orange blackletter reading Graveyard Veteran, with Arabic lettering below." width="990" height="1400" loading="lazy" decoding="async" />
+                  </div>
+                  <figcaption class="piece-cap"><span class="piece-cap__title">Graveyard Veteran</span><span class="piece-cap__desc">Lara Croft print in blue on black</span></figcaption>
+                </figure>
+              </li>
+              <li class="reel__item" style="--ar: 0.8886">
+                <figure class="reel__fig">
+                  <div class="reel__link reel__link--print">
+                    <img src="../assets/images/design/lara-tee.webp" srcset="../assets/images/design/lara-tee.webp 1244w, ../assets/images/design/lara-tee-full.webp 2310w" sizes="(max-width: 760px) 90vw, min(calc((100vh - 10rem) * 0.8886), 88vw)" alt="Black T-shirt with the blue Lara Croft print on the chest, under the words Property of Lara Croft." width="1244" height="1400" loading="lazy" decoding="async" />
+                  </div>
+                  <figcaption class="piece-cap"><span class="piece-cap__title">Property of Lara Croft</span><span class="piece-cap__desc">The Lara Croft print on a T-shirt</span></figcaption>
+                </figure>
+              </li>
+              <li class="reel__item" style="--ar: 1.3333">
+                <figure class="reel__fig">
+                  <div class="reel__link reel__link--print">
+                    <img src="../assets/images/design/cursed.webp" srcset="../assets/images/design/cursed.webp 1400w, ../assets/images/design/cursed-full.webp 1890w" sizes="(max-width: 760px) 90vw, min(calc((100vh - 10rem) * 1.3333), 88vw)" alt="Masked figure in violet and mint in front of a wireframe globe, with the word Cursed in white blackletter across it." width="1400" height="1050" loading="lazy" decoding="async" />
+                  </div>
+                  <figcaption class="piece-cap"><span class="piece-cap__title">Cursed</span><span class="piece-cap__desc">Globe and blackletter in violet and mint</span></figcaption>
+                </figure>
+              </li>
+              <li class="reel__item" style="--ar: 0.9386">
+                <figure class="reel__fig">
+                  <div class="reel__link">
+                    <img src="../assets/images/design/stay-blessed.webp" srcset="../assets/images/design/stay-blessed.webp 1314w, ../assets/images/design/stay-blessed-full.webp 1963w" sizes="(max-width: 760px) 90vw, min(calc((100vh - 10rem) * 0.9386), 88vw)" alt="Round red face with closed eyes and a huge white grin, circled by red script reading Stay Blessed, Never Stressed." width="1314" height="1400" loading="lazy" decoding="async" />
+                  </div>
+                  <figcaption class="piece-cap"><span class="piece-cap__title">Stay Blessed</span><span class="piece-cap__desc">Grinning red face in a ring of script lettering</span></figcaption>
+                </figure>
+              </li>
+            </ol>
+          </div>
+          </div>
           </div>
         </div>
 
