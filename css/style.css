@@ -2220,6 +2220,11 @@ html:has(.lightbox[open]) { overflow: hidden; }
 }
 :root[data-theme="dark"] .draw-layer { --setup-edge: rgba(0, 0, 0, 0.55); --setup-flash: #b9ffe9; --setup-near: #ff6fd0; --setup-mid: #7a4dff; --setup-deep: #2340b8; --setup-far: #131a33; }
 .draw-stack { position: absolute; max-width: none; }
+/* Pyramide: its ten triangles, stacked in depth behind the word */
+.pyr-stage,
+.pyr-pile { position: absolute; inset: 0; }
+.pyr-pile { transform-style: preserve-3d; will-change: transform; }
+.pyr-pile canvas { position: absolute; max-width: none; }
 
 /* Lettering opens with the homepage's WIZaRD morph (main.js). It is wide, so
    it fills the feature's width up to a size that keeps it inside the feature
@@ -2237,7 +2242,8 @@ html:has(.lightbox[open]) { overflow: hidden; }
 .cat__feature-link--word img { width: calc(min(100%, 62rem, var(--feature-h) * 874 / 436) * 0.904); }
 /* A single long tag (West) takes the full width, as far as the height allows. */
 .cat__feature-link--wide img { width: min(100%, 72rem, var(--feature-h) * 1400 / 535); }
-/* Setup and West react to a sideways drag on touch; up and down still scrolls. */
+/* Pyramide, Setup and West react to a sideways drag on touch; up and down still scrolls. */
+[data-draw-play="pyramide"],
 [data-draw-play="setup"],
 [data-draw-play="west"] { touch-action: pan-y pinch-zoom; }
 /* On phones the word is far wider than tall: let the stage hug it. */

@@ -211,7 +211,8 @@
     gsap.set(fills, { opacity: 0 });
     hideStill(svg);     // the drawing covers the still from now on (html.draw-on stays for pieces further down)
 
-    var tl = gsap.timeline({ delay: 0.15, onComplete: function () { outlines.forEach(function (o) { o.remove(); }); } });
+    var after = pyramidLean(svg, base);
+    var tl = gsap.timeline({ delay: 0.15, onComplete: function () { outlines.forEach(function (o) { o.remove(); }); after.start(); } });
     // 1. the pyramid appears slowly, as one piece (no distortion)
     tl.to(base, { opacity: 1, scale: 1, duration: 1.8, ease: "power2.out" }, 0);
     // 2. the letters draw their outlines
@@ -222,6 +223,104 @@
       tl.fromTo(letter(n), { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.75, ease: "back.out(2.4)" }, at);
       tl.to(outlines[n], { opacity: 0, duration: 0.45, ease: "power1.out" }, at + 0.15);
     }
+  }
+
+  /* Pyramide, after it has drawn itself: the ten triangles lift gently apart
+     into a shallow pyramid that leans towards the pointer, and the word leans
+     a little less in front of it. With no pointer it sways very slowly. On
+     touch: a sideways drag.
+     The triangles are cut from pyramide-rings.webp (the original file's, whole,
+     without the letters on top). They are drawn once; after that only two CSS
+     transforms change. If the picture fails, the finished drawing stays. */
+  function pyramidLean(svg, base) {
+    // each ring, base to tip: x, y, width, height in the SVG, then in the sheet
+    var RINGS = [
+      [588.13, 540.86, 452.4, 409.2, 0, 0, 1267, 1146],
+      [631.11, 569.5, 366.44, 351.91, 1271, 0, 1099, 1056],
+      [665.93, 594.13, 296.82, 302.64, 0, 1150, 1009, 1029],
+      [694.13, 615.31, 240.42, 260.27, 1013, 1150, 914, 989],
+      [716.97, 633.53, 194.74, 223.84, 1931, 1150, 818, 940],
+      [735.47, 649.19, 157.74, 192.5, 0, 2183, 726, 885],
+      [750.46, 662.66, 127.77, 165.55, 730, 2183, 639, 828],
+      [762.6, 674.25, 103.49, 142.37, 1373, 2183, 569, 783],
+      [772.43, 684.22, 83.83, 122.44, 1946, 2183, 503, 735],
+      [780.4, 692.78, 67.9, 105.3, 0, 3072, 407, 632]
+    ];
+    var HEIGHT = 0.5;                            // base to point, share of the piece's width
+    var TILT = { x: 13, y: 17 };                 // the most it leans, degrees
+
+    var link = svg.closest("[data-draw]"), layer = svg.parentNode, vb = svg.viewBox.baseVal;
+    var axis = { x: (814.35 - vb.x) / vb.width, y: (745.45 - vb.y) / vb.height };   // the middle every ring shares
+    var origin = axis.x * 100 + "% " + axis.y * 100 + "%";
+    var stage = document.createElement("span"), pile = document.createElement("span");
+    stage.className = "pyr-stage";
+    pile.className = "pyr-pile";
+    stage.style.perspectiveOrigin = pile.style.transformOrigin = svg.style.transformOrigin = origin;
+    stage.appendChild(pile);
+
+    var ready = false, wanted = false, sheet = new Image();
+    sheet.onload = function () { ready = true; if (wanted) begin(); };
+    sheet.src = link.getAttribute("data-draw-base").replace("pyramide-tri", "pyramide-rings");
+
+    var dpr = Math.min(2, window.devicePixelRatio || 1), lift = { v: 0 }, cssW = 0;
+    var begin = function () {
+      var rings = RINGS.map(function (r) {
+        var c = document.createElement("canvas"), k = layer.offsetWidth / vb.width * dpr * 1.2;
+        c.width = Math.min(r[6], Math.ceil(r[2] * k));
+        c.height = Math.min(r[7], Math.ceil(r[3] * k));
+        var x = c.getContext("2d");
+        x.imageSmoothingQuality = "high";
+        x.drawImage(sheet, r[4], r[5], r[6], r[7], 0, 0, c.width, c.height);
+        c.style.cssText = "left:" + (r[0] - vb.x) / vb.width * 100 + "%;top:" + (r[1] - vb.y) / vb.height * 100 +
+          "%;width:" + r[2] / vb.width * 100 + "%;height:" + r[3] / vb.height * 100 + "%";
+        pile.appendChild(c);
+        return c;
+      });
+      // a true pyramid: the narrower the ring, the higher it sits
+      var spread = function () {
+        cssW = layer.offsetWidth;
+        stage.style.perspective = cssW * 2.8 + "px";
+        rings.forEach(function (c, i) {
+          c.style.transform = "translateZ(" + ((1 - RINGS[i][2] / RINGS[0][2]) - 0.3) * HEIGHT * cssW * lift.v + "px)";
+        });
+      };
+      spread();
+      layer.insertBefore(stage, svg);
+      svg.style.position = "relative";
+      svg.style.willChange = "transform";
+      gsap.set(base, { opacity: 0 });            // the same triangles, now the ten separate ones
+      gsap.to(lift, { v: 1, duration: 2, ease: "power2.inOut", onUpdate: spread });
+
+      var on = false, px = 0, py = 0, t = 0, running = false, lean = { x: 0, y: 0 };
+      var limit = gsap.utils.clamp(-1, 1);
+      var tick = function (time, delta) {
+        delta = Math.min(delta, 60);
+        t += delta / 1000;
+        if (layer.offsetWidth !== cssW) spread();
+        var nx = 0.35 * Math.sin(t * 0.5), ny = -0.3 * Math.cos(t * 0.5);
+        if (on) {
+          var b = layer.getBoundingClientRect();
+          nx = limit((px - b.left - axis.x * b.width) / (b.width * 0.7));
+          ny = limit((py - b.top - axis.y * b.height) / (b.height * 0.6));
+        }
+        var soft = 1 - Math.exp(-delta / 380);   // eases after the pointer, never overshoots
+        lean.x += (nx * lift.v - lean.x) * soft;
+        lean.y += (ny * lift.v - lean.y) * soft;
+        pile.style.transform = "rotateX(" + (-lean.y * TILT.x).toFixed(3) + "deg) rotateY(" + (lean.x * TILT.y).toFixed(3) + "deg)";
+        svg.style.transform = "perspective(" + cssW * 2.8 + "px) translate(" + (lean.x * cssW * 0.018).toFixed(2) + "px," + (lean.y * cssW * 0.014).toFixed(2) +
+          "px) rotateX(" + (-lean.y * 5).toFixed(3) + "deg) rotateY(" + (lean.x * 7).toFixed(3) + "deg)";
+      };
+      link.addEventListener("pointermove", function (e) { on = true; px = e.clientX; py = e.clientY; });
+      link.addEventListener("pointerleave", function () { on = false; });
+      link.addEventListener("pointercancel", function () { on = false; });
+      new IntersectionObserver(function (entries) {        // rests while off screen
+        var seen = entries[entries.length - 1].isIntersecting;
+        if (seen === running) return;
+        running = seen;
+        if (seen) gsap.ticker.add(tick); else gsap.ticker.remove(tick);
+      }).observe(link);
+    };
+    return { start: function () { wanted = true; if (ready) begin(); } };
   }
 
   /* WIZaRD: the letters fall in from above one by one (in the order they
