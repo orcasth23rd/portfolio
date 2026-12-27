@@ -4,14 +4,17 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>BIOS Cinema — Marián Bado</title>
-<meta name="description" content="Case study: a website concept for BIOS, a Dutch cinema chain, aimed at 16–25-year-olds. A team of three, from user stories and a card sort to a wireframe prototype where you sort out your snacks while you book." />
+<meta name="description" content="Case study: a website concept for BIOS, a Dutch cinema chain, aimed at 16–25-year-olds. A team of three, from user stories and a card sort to a wireframe prototype where you sort out your snacks while you book, plus my own high-fidelity UI." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://orcasth23rd.github.io/portfolio/projects/project-04.html" />
 <meta property="og:title" content="BIOS Cinema — Marián Bado" />
-<meta property="og:description" content="Case study: a website concept for BIOS, a Dutch cinema chain, aimed at 16–25-year-olds. A team of three, from user stories and a card sort to a wireframe prototype where you sort out your snacks while you book." />
-<meta property="og:image" content="https://orcasth23rd.github.io/portfolio/assets/images/FLIP_screens/booking-2-seats.png" />
+<meta property="og:description" content="Case study: a website concept for BIOS, a Dutch cinema chain, aimed at 16–25-year-olds. A team of three, from user stories and a card sort to a wireframe prototype where you sort out your snacks while you book, plus my own high-fidelity UI." />
+<meta property="og:image" content="https://orcasth23rd.github.io/portfolio/assets/images/bios-ui/og.jpg" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Instrument+Serif&display=swap" />
 <link rel="stylesheet" href="../css/style.css" />
 </head>
 <body>
@@ -47,23 +50,71 @@
     <div class="container">
       <a class="back-link" href="../index.html#work">← Back to work</a>
       <h1 class="h1 case-title">BIOS Cinema <span class="case-title-sub">— Book it, skip the queue</span></h1>
-      <p class="body-lg">A website concept for BIOS, a Dutch cinema chain bought by a UK group, aimed at 16–25-year-olds. Three of us took it from user stories to a clickable wireframe prototype. Our main idea: sort out your snacks while you book, so you never have to queue at the counter.</p>
+      <p class="body-lg">A website concept for BIOS, a Dutch cinema chain bought by a UK group, aimed at 16–25-year-olds. Three of us took it from user stories to a clickable wireframe prototype. Our main idea: sort out your snacks while you book, so you never have to queue at the counter. Afterwards I designed the whole UI on my own, for desktop and mobile. You can click through it below.</p>
 
       <dl class="case-facts case-facts--grid">
-        <div class="fact"><dt class="caption">Role</dt><dd>UX · Interaction design</dd></div>
+        <div class="fact"><dt class="caption">Role</dt><dd>UX · UI design</dd></div>
         <div class="fact"><dt class="caption">Brief</dt><dd>School project</dd></div>
-        <div class="fact"><dt class="caption">Team</dt><dd>3 people</dd></div>
-        <div class="fact"><dt class="caption">Timeline</dt><dd>Feb–Apr 2025</dd></div>
+        <div class="fact"><dt class="caption">Team</dt><dd>3 people, UI solo</dd></div>
+        <div class="fact"><dt class="caption">Timeline</dt><dd>2025 · UI 2026</dd></div>
         <div class="fact"><dt class="caption">Tools</dt><dd>Figma · Miro</dd></div>
       </dl>
     </div>
   </section>
 
-  <!-- ===================== HERO IMAGE ===================== -->
-  <section class="case-cover" style="padding-top:0; border-top:none;">
+    <!-- ===================== INTERACTIVE PROTOTYPE ===================== -->
+  <!-- Built by js/bios-prototype.js from the Figma screens. Without JS the
+       frames show the first screen as a plain image. -->
+  <section class="proto-section" aria-labelledby="proto-title">
     <div class="container">
-      <div class="media media--top">
-        <img src="../assets/images/FLIP_screens/booking-2-seats.png" alt="Wireframe of the seat selection step: a seat map of five rows facing the screen, with free, occupied and VIP seats and a legend on the right" width="1440" height="863" />
+      <div class="proto" id="proto" data-device="desktop">
+        <div class="proto-head">
+          <div>
+            <p class="caption ui-kicker">Clickable prototype</p>
+            <h2 class="h2" id="proto-title">Book a film yourself</h2>
+            <p class="small-text proto-lede">Click the buttons in the screen the way you would on a real site: Book tickets, then seats, snacks and payment. You can also jump straight to a screen below.</p>
+          </div>
+          <div class="proto-switch" role="group" aria-label="Screen size">
+            <button type="button" data-device="desktop" aria-pressed="true">Desktop</button>
+            <button type="button" data-device="mobile" aria-pressed="false">Mobile</button>
+          </div>
+        </div>
+
+        <ol class="proto-tabs" aria-label="Screens"></ol>
+
+        <div class="proto-stage">
+          <div class="proto-desktop">
+            <div class="proto-chrome" aria-hidden="true">
+              <span class="proto-dots"><span></span><span></span><span></span></span>
+              <span class="proto-url">bios.nl</span>
+            </div>
+            <div class="proto-viewport" tabindex="0" aria-label="Desktop prototype, scrollable">
+              <div class="proto-screen">
+                <img src="../assets/images/bios-ui/01-home.webp" alt="BIOS Home screen, desktop" width="1440" height="2513" decoding="async" />
+                <div class="proto-spots"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="proto-phone">
+            <div class="proto-viewport" tabindex="0" aria-label="Mobile prototype, scrollable">
+              <div class="proto-screen">
+                <img src="../assets/images/bios-ui/m-home.webp" alt="BIOS Home screen, mobile" width="390" height="2540" decoding="async" />
+                <div class="proto-spots"></div>
+              </div>
+            </div>
+            <div class="proto-mbar" hidden>
+              <img src="" alt="" width="390" height="92" />
+              <div class="proto-spots"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="proto-foot">
+          <label class="proto-toggle"><input type="checkbox" class="proto-show" /> Show what's clickable</label>
+          <span class="small-text proto-note">Designed in Figma, 2026 · Film posters © their studios</span>
+        </div>
+        <p class="sr-only proto-live" aria-live="polite"></p>
       </div>
     </div>
   </section>
@@ -82,61 +133,36 @@
     </div>
   </section>
 
-  <!-- ===================== HOW WE WORKED ===================== -->
-  <section style="border-top:1px solid var(--line);">
+  <!-- ===================== ONE CHAPTER: THE TEAM CONCEPT ===================== -->
+  <section style="border-top:1px solid var(--line);" aria-labelledby="team-title">
     <div class="container">
-      <h2 class="h2">How we worked</h2>
+      <p class="caption ui-kicker">Team of 3 · Feb–Apr 2025</p>
+      <h2 class="h2" id="team-title">How we got there: the team process</h2>
       <div class="case-prose">
-        <p>We were a team of three and did almost everything together. We met in online calls as often as the work needed and worked in the same Miro board and Figma file at the same time, wireframes included. That's why this page says "we" throughout.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== PROCESS ===================== -->
-  <section style="border-top:1px solid var(--line);">
-    <div class="container">
-      <h2 class="h2">Process</h2>
-      <div class="case-prose">
-        <p>Eight weeks, from the brief to a wireframe prototype. The brief asked for structure and flows, not visual design, so everything below stays in grey boxes.</p>
+        <p>Three of us did the research and the wireframes together, in online calls, sharing one Miro board and one Figma file. That's why this chapter says "we". The steps follow the order of our report. The brief asked for structure, not visual design, so it ends at grey wireframes.</p>
       </div>
 
-      <!-- Expandable process cards: native <details>, so click, tap and keyboard
-           all work with no JS. The summary line is written to stand on its own
-           for readers who never open a card. Images come from the team's Miro board and,
-           for the task diagram and affinity diagram, from the report PDF
-           (all in assets/images/FLIP_miro). -->
-      <div class="process-cards">
-
-        <details class="process-card" open>
+      <div class="process-cards process-cards--bios">
+        <details class="process-card">
           <summary>
             <span class="process-card__head">
-              <span class="process-card__title">User stories, rewritten twice</span>
-              <span class="process-card__teaser">We started with 16 user stories, then rewrote them twice. Each round cut or sharpened the ones that didn't fit a website.</span>
+              <span class="process-card__title">User stories and tasks</span>
+              <span class="process-card__teaser">16 user stories and the client's business requirements, rewritten twice, then every main task mapped step by step.</span>
             </span>
             <span class="process-card__toggle" aria-hidden="true"></span>
           </summary>
           <div class="process-card__body">
-            <p>The first list was broad. In the first rewrite we dropped the job seeker, who isn't our audience. "Couples want privacy" became "couples want seating options that offer privacy", something a website can actually offer. A mother looking for kids' movies became any parent checking age ratings and reviews.</p>
-            <p>The second rewrite came after the scenario and use cases. We added someone who always has questions, which gave us the FAQ and a chatbot. We cut a map of nearby cinemas, because Google Maps already does that. We also cut booking a whole hall: that's rare enough to handle through the FAQ or a phone call.</p>
-            <p>Then we ranked what was left for digital natives. The top five:</p>
-            <ol class="case-list">
-              <li><strong>See the snack menu</strong> and order before you arrive.</li>
-              <li><strong>Filter movies</strong> and get recommendations from your own taste.</li>
-              <li><strong>Buy tickets and food without talking to anyone.</strong></li>
-              <li><strong>Pay quickly</strong>, with no waiting in line.</li>
-              <li><strong>Join a membership</strong> and collect loyalty points.</li>
-            </ol>
-            <p style="margin-top:1.25rem;">Next to the stories we wrote the client's business requirements and mapped tasks step by step. Ordering a ticket, for example, runs from finding the movie to getting the ticket in your wallet.</p>
+            <p>Each rewrite cut what a website can't solve, such as a map of nearby cinemas, and sharpened the rest. Ranked for digital natives, the top three were: see the snack menu and order ahead, filter films, and buy tickets and food without talking to anyone.</p>
             <div class="process-card__media process-card__media--wide">
               <figure>
                 <div class="media media--natural">
                   <a class="zoom-link" href="../assets/images/FLIP_miro/task-analysis.png" data-zoom>
-                    <img src="../assets/images/FLIP_miro/task-analysis.png" alt="Task diagram for ordering tickets: find movie, choose type of ticket, choose seats, proceed to payment and receive ticket, each broken into smaller steps below. Optional steps such as filtering movies, VIP seats, discount codes, signing in and adding the ticket to a wallet are marked optional." loading="lazy" decoding="async" width="1317" height="839" />
+                    <img src="../assets/images/FLIP_miro/task-analysis.png" alt="Task diagram for ordering tickets: find movie, choose type of ticket, choose seats, proceed to payment and receive ticket, each broken into smaller steps, with the optional ones marked" loading="lazy" decoding="async" width="1317" height="839" />
                     <span class="zoom-link__hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.8v5.4M7.8 10.5h5.4"/></svg></span>
                     <span class="sr-only">Open larger view</span>
                   </a>
                 </div>
-                <figcaption class="small-text">Ordering a ticket, broken into steps, with the optional ones marked.</figcaption>
+                <figcaption class="small-text">Ordering a ticket, broken into steps. Optional steps are marked.</figcaption>
               </figure>
             </div>
           </div>
@@ -145,30 +171,28 @@
         <details class="process-card">
           <summary>
             <span class="process-card__head">
-              <span class="process-card__title">From a wall of ideas to one bet</span>
-              <span class="process-card__teaser">Three "how might we" questions, a brainwriting round and an affinity diagram gave us three value propositions. We chose the food page.</span>
+              <span class="process-card__title">Ideas, then one bet</span>
+              <span class="process-card__teaser">Three "how might we" questions, a brainwriting round and an affinity diagram. Of three value propositions, we chose a food page.</span>
             </span>
             <span class="process-card__toggle" aria-hidden="true"></span>
           </summary>
           <div class="process-card__body">
-            <p>Our questions came from the most useful stories: how might we offer deals so people save money and come back, show recommendations for each user, and let people see and pre-order snacks so the cinema visit is stress-free?</p>
-            <p>We answered them with 6-3-5 brainwriting, each of us in our own sticky-note colour, then clustered the notes: discounts, membership and loyalty, recommendations and filtering, ordering food, and reasons to buy food. Out of those came three value propositions: a loyalty program, personal recommendations, and a page just for food and snacks.</p>
-            <p>We picked the food page. Few cinemas offer it, and it fits our audience best: digital natives would rather tap a screen than order at a counter, and for introverted visitors it removes the one conversation the evening needs. You choose one of three options while you book: pre-order, order at the cinema, or <strong>bring your own</strong> snacks.</p>
-            <div class="process-card__media">
-              <figure class="figure--full">
+            <p>Each of us wrote ideas in our own sticky colour, then we sorted them into five themes. The food page won: few cinemas have one, and it suits introverted digital natives. You <strong>order snacks while you book</strong>, order at the cinema, or bring your own.</p>
+            <div class="process-card__media process-card__media--wide">
+              <figure>
                 <div class="media media--natural">
                   <a class="zoom-link" href="../assets/images/FLIP_miro/brainwriting.png" data-zoom>
-                    <img src="../assets/images/FLIP_miro/brainwriting.png" alt="The 6-3-5 brainwriting board: three sheets, each headed by the same three how-might-we questions, filled with blue, green and yellow sticky notes such as loyalty program, filtering movies, special online pre-order discount and collection of snacks when presenting your ticket" loading="lazy" decoding="async" width="1429" height="633" />
+                    <img src="../assets/images/FLIP_miro/brainwriting.png" alt="The 6-3-5 brainwriting board: three sheets headed by the same three how-might-we questions, filled with blue, green and yellow sticky notes" loading="lazy" decoding="async" width="1429" height="633" />
                     <span class="zoom-link__hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.8v5.4M7.8 10.5h5.4"/></svg></span>
                     <span class="sr-only">Open larger view</span>
                   </a>
                 </div>
-                <figcaption class="small-text">Three sheets, the same three questions on each. Every sticky colour is one of us.</figcaption>
+                <figcaption class="small-text">6-3-5 brainwriting. Every sticky colour is one of us.</figcaption>
               </figure>
-              <figure class="figure--full">
+              <figure>
                 <div class="media media--natural">
                   <a class="zoom-link" href="../assets/images/FLIP_miro/affinity.jpg" data-zoom>
-                    <img src="../assets/images/FLIP_miro/affinity.jpg" alt="Affinity diagram: the brainwriting sticky notes sorted into five themes: specified discounts dedicated to saving money, provoke participation through membership and loyalty program, improve user engagement using personal recommendations and filtering, smoothing out the procedure of ordering food, and increasing incentives to buy food" loading="lazy" decoding="async" width="3288" height="872" />
+                    <img src="../assets/images/FLIP_miro/affinity.jpg" alt="Affinity diagram: the sticky notes sorted into five themes, from discounts and loyalty to ordering food" loading="lazy" decoding="async" width="3288" height="872" />
                     <span class="zoom-link__hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.8v5.4M7.8 10.5h5.4"/></svg></span>
                     <span class="sr-only">Open larger view</span>
                   </a>
@@ -182,58 +206,47 @@
         <details class="process-card">
           <summary>
             <span class="process-card__head">
-              <span class="process-card__title">Maya's evening, with no queue</span>
-              <span class="process-card__teaser">We wrote a scenario about Maya, a 23-year-old introverted student, and turned it into use cases and requirements.</span>
+              <span class="process-card__title">Maya's evening</span>
+              <span class="process-card__teaser">A scenario about Maya, an introverted student who wants to skip the snack queue, became use cases and requirements.</span>
             </span>
             <span class="process-card__toggle" aria-hidden="true"></span>
           </summary>
           <div class="process-card__body">
-            <p>Maya finishes class and wants to see a new sci-fi film that evening without queueing for snacks. In the school canteen she picks a 7:30 showing on her phone. While booking she orders a large popcorn with extra butter and a soda, and notes the chocolate she's bringing from home. She pays and gets a QR code. At the cinema she scans it at a kiosk, picks up her order and goes straight to her seat.</p>
-            <p>We wrote out three use cases from her story: browsing the menu, paying, and picking up at the kiosk, including what happens when a payment fails. They gave us the requirements: a pre-order page, options per item, allergen and nutrition info for every product (Maya has coeliac disease), a short payment step, and a system that sends the order to the snack bar.</p>
+            <p>Maya books a 7:30 showing on her phone, orders popcorn and a soda while booking, and notes the chocolate she's bringing from home. At the cinema she scans a QR code, picks up her order and goes straight to her seat.</p>
+            <p>Her story gave us three use cases and the requirements: a pre-order page, options per item, allergen info for every product, a short payment step, and an order that goes straight to the snack bar.</p>
           </div>
         </details>
 
         <details class="process-card">
           <summary>
             <span class="process-card__head">
-              <span class="process-card__title">A card sort shaped the categories</span>
-              <span class="process-card__teaser">Six students on campus sorted movie labels into groups. Groups that came up at least twice became the site's categories.</span>
+              <span class="process-card__title">A card sort for the categories</span>
+              <span class="process-card__teaser">Six students on campus sorted film labels into groups. The groups that came up at least twice became five categories.</span>
             </span>
             <span class="process-card__toggle" aria-hidden="true"></span>
           </summary>
           <div class="process-card__body">
-            <p>We printed paper cards with genres, age ratings, formats like IMAX and 3D, and films by language or region, then asked six people our audience's age to group them however made sense. One person sorted by themes that had nothing to do with finding a film, so we left that sort out.</p>
-            <p>Three groups kept coming back: screening format, age, and genre. We split genre into fiction and non-fiction and gave Dutch, Scandinavian and Bollywood films their own "Cultural" group. Those five groups became the Categories menu. This checked our category structure. It didn't test the website itself.</p>
-            <div class="process-card__media">
+            <p>Three groups kept coming back: format, age and genre. We split genre into fiction and non-fiction and gave Dutch, Scandinavian and Bollywood films a Cultural group. This checked the category structure, not the website itself.</p>
+            <div class="process-card__media process-card__media--pair-sort">
               <figure>
                 <div class="media media--natural">
                   <a class="zoom-link" href="../assets/images/FLIP_miro/card-sort.jpg" data-zoom>
-                    <img src="../assets/images/FLIP_miro/card-sort.jpg" alt="Photos of six card sorts laid out on tables, each with the groups that person made written underneath. User 6 is marked not relevant." loading="lazy" decoding="async" width="1066" height="937" />
+                    <img src="../assets/images/FLIP_miro/card-sort.jpg" alt="Photos of six card sorts laid out on tables, each with the groups that person made written underneath" loading="lazy" decoding="async" width="1066" height="937" />
                     <span class="zoom-link__hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.8v5.4M7.8 10.5h5.4"/></svg></span>
                     <span class="sr-only">Open larger view</span>
                   </a>
                 </div>
-                <figcaption class="small-text">Six sorts, one per person, with the groups each of them made.</figcaption>
+                <figcaption class="small-text">Six sorts, one per person.</figcaption>
               </figure>
               <figure>
                 <div class="media media--natural">
                   <a class="zoom-link" href="../assets/images/FLIP_miro/taxonomy-final.png" data-zoom>
-                    <img src="../assets/images/FLIP_miro/taxonomy-final.png" alt="The final taxonomy: Genres split into Non-Fiction (war, history, documentary, biography, music, book adaptation) and Fiction (adventure, comedy, family movie, romance, drama, sci-fi and more), then Cultural (Dutch, Scandinavian, Bollywood), Display (4K, 3D, IMAX) and Ages (all ages, kids movies, 6+, 9+, 12+)" loading="lazy" decoding="async" width="1113" height="815" />
+                    <img src="../assets/images/FLIP_miro/taxonomy-final.png" alt="The final taxonomy: Non-fiction and Fiction genres, Cultural, Display (4K, 3D, IMAX) and Ages" loading="lazy" decoding="async" width="1113" height="815" />
                     <span class="zoom-link__hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.8v5.4M7.8 10.5h5.4"/></svg></span>
                     <span class="sr-only">Open larger view</span>
                   </a>
                 </div>
-                <figcaption class="small-text">The groups that came up at least twice.</figcaption>
-              </figure>
-              <figure>
-                <div class="media media--natural">
-                  <a class="zoom-link" href="../assets/images/FLIP_screens/categories-menu.png" data-zoom>
-                    <img src="../assets/images/FLIP_screens/categories-menu.png" alt="Wireframe header with the Categories dropdown open, listing Non Fiction, Fiction, Cultural, Display and Ages" loading="lazy" decoding="async" width="1079" height="644" />
-                    <span class="zoom-link__hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.8v5.4M7.8 10.5h5.4"/></svg></span>
-                    <span class="sr-only">Open larger view</span>
-                  </a>
-                </div>
-                <figcaption class="small-text">The result: five groups in the Categories menu.</figcaption>
+                <figcaption class="small-text">The five categories that came out of it.</figcaption>
               </figure>
             </div>
           </div>
@@ -243,53 +256,52 @@
           <summary>
             <span class="process-card__head">
               <span class="process-card__title">Sketches and a sitemap</span>
-              <span class="process-card__teaser">Paper sketches of three pages, then a sitemap built around three main sections: movies, membership, and food and drinks.</span>
+              <span class="process-card__teaser">Paper sketches of the homepage, membership and a film page, then a sitemap with the booking steps in order.</span>
             </span>
             <span class="process-card__toggle" aria-hidden="true"></span>
           </summary>
           <div class="process-card__body">
-            <p>We sketched the homepage, the membership page and a movie page. The homepage shows rows of movies per category, each with a "see all" link, above a footer with the FAQ, chatbot and about pages. The movie page holds everything about one film, its dates and locations, optional extras like special seats or a snack bundle, and a button to checkout.</p>
-            <p>The sitemap put the booking steps in order: movie, cinema, time, extras, checkout. It added a profile with loyalty points, a contact page with job applications, and the site in Dutch, English and German.</p>
-            <div class="process-card__media">
-              <figure>
-                <div class="media media--natural">
-                  <a class="zoom-link" href="../assets/images/FLIP_miro/sketch-home.jpg" data-zoom>
-                    <img src="../assets/images/FLIP_miro/sketch-home.jpg" alt="Paper sketch of the homepage with nine numbered notes: logo, page name, profile and language, search bar, main categories, a carousel of movie posters, see all movies, category name, and a footer with FAQ, chatbot and about us" loading="lazy" decoding="async" width="1068" height="578" />
-                    <span class="zoom-link__hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.8v5.4M7.8 10.5h5.4"/></svg></span>
-                    <span class="sr-only">Open larger view</span>
-                  </a>
-                </div>
-                <figcaption class="small-text">Home: a row of movies per category, each with "see all".</figcaption>
-              </figure>
-              <figure>
-                <div class="media media--natural">
-                  <a class="zoom-link" href="../assets/images/FLIP_miro/sketch-membership.jpg" data-zoom>
-                    <img src="../assets/images/FLIP_miro/sketch-membership.jpg" alt="Paper sketch of the membership page with ten numbered notes: header items, then three bundle cards, each with its name, benefits, price and pay button" loading="lazy" decoding="async" width="1071" height="541" />
-                    <span class="zoom-link__hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.8v5.4M7.8 10.5h5.4"/></svg></span>
-                    <span class="sr-only">Open larger view</span>
-                  </a>
-                </div>
-                <figcaption class="small-text">Membership: three bundles, with benefits, price and a pay button.</figcaption>
-              </figure>
-              <figure>
-                <div class="media media--natural">
-                  <a class="zoom-link" href="../assets/images/FLIP_miro/sketch-movie.jpg" data-zoom>
-                    <img src="../assets/images/FLIP_miro/sketch-movie.jpg" alt="Paper sketch of a movie page with eleven numbered notes: poster, title, length, age rating and genre, description, trailer, dates and locations, special screenings, add-ons, food and drink deals, and a proceed to checkout button" loading="lazy" decoding="async" width="1038" height="608" />
-                    <span class="zoom-link__hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.8v5.4M7.8 10.5h5.4"/></svg></span>
-                    <span class="sr-only">Open larger view</span>
-                  </a>
-                </div>
-                <figcaption class="small-text">Movie page: everything about one film, extras, then checkout.</figcaption>
-              </figure>
+            <p>The sitemap fixed the order of booking: film, cinema, time, extras, checkout. It also added a profile with loyalty points and the site in Dutch, English and German.</p>
+            <div class="process-card__media process-card__media--sketches">
               <figure class="figure--full">
                 <div class="media media--natural">
                   <a class="zoom-link" href="../assets/images/FLIP_miro/sitemap.png" data-zoom>
-                    <img src="../assets/images/FLIP_miro/sitemap.png" alt="Sitemap: the homepage branches into movie categories, membership, food and beverages, FAQ, contact, my profile, loyalty points, book now and language. Book now runs choose movie, location, screening time, additions, checkout. Categories split into non-fiction, fiction, cultural, screenings and ages." loading="lazy" decoding="async" width="1325" height="628" />
+                    <img src="../assets/images/FLIP_miro/sitemap.png" alt="Sitemap: the homepage branches into categories, membership, food and beverages, FAQ, contact and profile; Book now runs film, location, time, additions, checkout" loading="lazy" decoding="async" width="1325" height="628" />
                     <span class="zoom-link__hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.8v5.4M7.8 10.5h5.4"/></svg></span>
                     <span class="sr-only">Open larger view</span>
                   </a>
                 </div>
                 <figcaption class="small-text">Every page, and the booking steps in order.</figcaption>
+              </figure>
+              <figure>
+                <div class="media media--natural">
+                  <a class="zoom-link" href="../assets/images/FLIP_miro/sketch-home.jpg" data-zoom>
+                    <img src="../assets/images/FLIP_miro/sketch-home.jpg" alt="Paper sketch of the homepage with numbered notes: logo, search, categories, a poster carousel and a footer" loading="lazy" decoding="async" width="1068" height="578" />
+                    <span class="zoom-link__hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.8v5.4M7.8 10.5h5.4"/></svg></span>
+                    <span class="sr-only">Open larger view</span>
+                  </a>
+                </div>
+                <figcaption class="small-text">Home</figcaption>
+              </figure>
+              <figure>
+                <div class="media media--natural">
+                  <a class="zoom-link" href="../assets/images/FLIP_miro/sketch-membership.jpg" data-zoom>
+                    <img src="../assets/images/FLIP_miro/sketch-membership.jpg" alt="Paper sketch of the membership page: three bundle cards with benefits, price and a pay button" loading="lazy" decoding="async" width="1071" height="541" />
+                    <span class="zoom-link__hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.8v5.4M7.8 10.5h5.4"/></svg></span>
+                    <span class="sr-only">Open larger view</span>
+                  </a>
+                </div>
+                <figcaption class="small-text">Membership</figcaption>
+              </figure>
+              <figure>
+                <div class="media media--natural">
+                  <a class="zoom-link" href="../assets/images/FLIP_miro/sketch-movie.jpg" data-zoom>
+                    <img src="../assets/images/FLIP_miro/sketch-movie.jpg" alt="Paper sketch of a film page: poster, details, trailer, dates, extras and a checkout button" loading="lazy" decoding="async" width="1038" height="608" />
+                    <span class="zoom-link__hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.8v5.4M7.8 10.5h5.4"/></svg></span>
+                    <span class="sr-only">Open larger view</span>
+                  </a>
+                </div>
+                <figcaption class="small-text">Film page</figcaption>
               </figure>
             </div>
           </div>
@@ -298,120 +310,254 @@
         <details class="process-card">
           <summary>
             <span class="process-card__head">
-              <span class="process-card__title">Wireframes, in two rounds</span>
-              <span class="process-card__teaser">Round two added new arrivals to the homepage, a seat map and an order summary, and organised the menu around the three main pages.</span>
+              <span class="process-card__title">Wireframes and a prototype</span>
+              <span class="process-card__teaser">Last came two rounds of grey wireframes in Figma, annotated and linked into a clickable prototype.</span>
             </span>
             <span class="process-card__toggle" aria-hidden="true"></span>
           </summary>
           <div class="process-card__body">
-            <p>We built the wireframes in Figma. After the first round we added new arrivals at the top of the homepage and a description to each membership tier. The menu now leads with categories, membership, and food and beverages. On the booking page we split the choice into cinema, date and time, then added a seat map and an order summary before payment. A gift icon in the header shows your loyalty points.</p>
-            <div class="process-card__media process-card__media--2up">
+            <p>Round two split the booking into cinema, date and time, added a seat map and an order summary before payment, and put new arrivals at the top of the homepage.</p>
+            <div class="process-card__media process-card__media--wf">
               <figure>
                 <div class="media media--top">
                   <a class="zoom-link" href="../assets/images/FLIP_screens/home.png" data-zoom>
-                    <img src="../assets/images/FLIP_screens/home.png" alt="Homepage wireframe: header with logo, search and the three main menu items, a large New Arrivals slider, then rows of movie posters for current screenings, non-fiction, fiction and cultural films" loading="lazy" decoding="async" width="1440" height="2738" />
+                    <img src="../assets/images/FLIP_screens/home.png" alt="Homepage wireframe: a New Arrivals slider, then rows of films per category" loading="lazy" decoding="async" width="1440" height="2738" />
                     <span class="zoom-link__hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.8v5.4M7.8 10.5h5.4"/></svg></span>
                     <span class="sr-only">Open larger view</span>
                   </a>
                 </div>
-                <figcaption class="small-text">Homepage: new arrivals, then a row per category.</figcaption>
+                <figcaption class="small-text">Home</figcaption>
+              </figure>
+              <figure>
+                <div class="media media--top">
+                  <a class="zoom-link" href="../assets/images/FLIP_screens/booking-1-showtime.png" data-zoom>
+                    <img src="../assets/images/FLIP_screens/booking-1-showtime.png" alt="Showtime wireframe: the film, a trailer and Select buttons for cinema, date and time" loading="lazy" decoding="async" width="1440" height="900" />
+                    <span class="zoom-link__hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.8v5.4M7.8 10.5h5.4"/></svg></span>
+                    <span class="sr-only">Open larger view</span>
+                  </a>
+                </div>
+                <figcaption class="small-text">1 · Showtime</figcaption>
+              </figure>
+              <figure>
+                <div class="media media--top">
+                  <a class="zoom-link" href="../assets/images/FLIP_screens/booking-2-seats.png" data-zoom>
+                    <img src="../assets/images/FLIP_screens/booking-2-seats.png" alt="Seat map wireframe with a legend for taken, free and VIP seats" loading="lazy" decoding="async" width="1440" height="863" />
+                    <span class="zoom-link__hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.8v5.4M7.8 10.5h5.4"/></svg></span>
+                    <span class="sr-only">Open larger view</span>
+                  </a>
+                </div>
+                <figcaption class="small-text">2 · Seats</figcaption>
+              </figure>
+              <figure>
+                <div class="media media--top">
+                  <a class="zoom-link" href="../assets/images/FLIP_screens/booking-3-food-choice.png" data-zoom>
+                    <img src="../assets/images/FLIP_screens/booking-3-food-choice.png" alt="Food step wireframe: three cards, Pre-order, Order at Cinema and Bring Your Own" loading="lazy" decoding="async" width="1440" height="900" />
+                    <span class="zoom-link__hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.8v5.4M7.8 10.5h5.4"/></svg></span>
+                    <span class="sr-only">Open larger view</span>
+                  </a>
+                </div>
+                <figcaption class="small-text">3 · Food</figcaption>
+              </figure>
+              <figure>
+                <div class="media media--top">
+                  <a class="zoom-link" href="../assets/images/FLIP_screens/booking-4-checkout.png" data-zoom>
+                    <img src="../assets/images/FLIP_screens/booking-4-checkout.png" alt="Checkout wireframe: order summary with tickets, snacks and a member discount, and a pay button" loading="lazy" decoding="async" width="1440" height="900" />
+                    <span class="zoom-link__hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.8v5.4M7.8 10.5h5.4"/></svg></span>
+                    <span class="sr-only">Open larger view</span>
+                  </a>
+                </div>
+                <figcaption class="small-text">4 · Checkout</figcaption>
               </figure>
               <figure>
                 <div class="media media--top">
                   <a class="zoom-link" href="../assets/images/FLIP_screens/food-beverages.png" data-zoom>
-                    <img src="../assets/images/FLIP_screens/food-beverages.png" alt="Food and Beverages wireframe: rows of products with prices for popcorn, drinks, snacks and meals" loading="lazy" decoding="async" width="1440" height="1762" />
+                    <img src="../assets/images/FLIP_screens/food-beverages.png" alt="Food and beverages wireframe: rows of grey products with prices" loading="lazy" decoding="async" width="1440" height="1762" />
                     <span class="zoom-link__hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.8v5.4M7.8 10.5h5.4"/></svg></span>
                     <span class="sr-only">Open larger view</span>
                   </a>
                 </div>
-                <figcaption class="small-text">The full menu, so you can decide before you go.</figcaption>
-              </figure>
-              <figure>
-                <div class="media media--top">
-                  <a class="zoom-link" href="../assets/images/FLIP_screens/membership.png" data-zoom>
-                    <img src="../assets/images/FLIP_screens/membership.png" alt="Membership wireframe: three tiers side by side, Silver at 10 euros, Gold at 20 euros and Platinum at 35 euros a month, each with a Join Now button" loading="lazy" decoding="async" width="1440" height="900" />
-                    <span class="zoom-link__hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.8v5.4M7.8 10.5h5.4"/></svg></span>
-                    <span class="sr-only">Open larger view</span>
-                  </a>
-                </div>
-                <figcaption class="small-text">Three membership tiers, compared side by side.</figcaption>
-              </figure>
-              <figure>
-                <div class="media media--natural">
-                  <a class="zoom-link" href="../assets/images/FLIP_screens/loyalty-popover.png" data-zoom>
-                    <img src="../assets/images/FLIP_screens/loyalty-popover.png" alt="The gift icon in the header opened into a small panel: You have 0 loyalty points, with a Spend button" loading="lazy" decoding="async" width="707" height="353" />
-                    <span class="zoom-link__hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.8v5.4M7.8 10.5h5.4"/></svg></span>
-                    <span class="sr-only">Open larger view</span>
-                  </a>
-                </div>
-                <figcaption class="small-text">Loyalty points, one click from any page.</figcaption>
+                <figcaption class="small-text">Food &amp; drinks menu</figcaption>
               </figure>
             </div>
           </div>
         </details>
-
       </div>
     </div>
   </section>
 
-  <!-- ===================== THE BOOKING FLOW ===================== -->
-  <section style="border-top:1px solid var(--line);">
+  <!-- ===================== MY UI: DESIGN DECISIONS ===================== -->
+  <section style="border-top:1px solid var(--line);" aria-labelledby="ui-title">
     <div class="container">
-      <h2 class="h2">The booking flow</h2>
+      <p class="caption ui-kicker">Solo · UI design · 2026</p>
+      <h2 class="h2" id="ui-title">From grey boxes to a real booking</h2>
       <div class="case-prose">
-        <p>The whole idea in four steps. Food sits inside the booking, after the seats, so ordering it never becomes a separate errand.</p>
+        <p>The course ended at grey boxes, which left the project feeling unfinished. So I took the same flow further on my own and designed every screen for desktop and mobile in Figma. The pages and the four steps are the same. What changed is how each step feels to use.</p>
       </div>
 
-      <ol class="flow-grid flow-grid--web">
-        <li class="flow-shot">
-          <div class="media">
-            <a class="zoom-link" href="../assets/images/FLIP_screens/booking-1-showtime.png" data-zoom>
-              <img src="../assets/images/FLIP_screens/booking-1-showtime.png" alt="Booking step 1: poster, title, length, genre, release date and cast of The Amateur next to a trailer, with Select Cinema, Select Date and Select Time below" loading="lazy" decoding="async" width="1440" height="900" />
-              <span class="zoom-link__hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.8v5.4M7.8 10.5h5.4"/></svg></span>
+      <ol class="decisions">
+        <li class="dec">
+          <div class="dec__text">
+            <span class="iter__num">01 · Home</span>
+            <h3 class="dec__title">Book from the first screen</h3>
+            <p>The wireframe opened on a slider of new films. Now the homepage leads with one film, today's showtimes and a Book tickets button, so someone who already knows what they want is one tap from booking.</p>
+          </div>
+          <div class="dec__media">
+            <a class="zoom-link media dec__desk" href="../assets/images/bios-ui/01-home.webp" data-zoom>
+              <img src="../assets/images/bios-ui/01-home.webp" alt="Desktop homepage: The Amateur as the featured film with its poster, showtimes and a Book tickets button, then a row of films under Now showing" loading="lazy" decoding="async" width="1440" height="2513" />
+              <span class="sr-only">Open larger view</span>
+            </a>
+            <a class="zoom-link dec__phone" href="../assets/images/bios-ui/m-home.webp" data-zoom>
+              <img src="../assets/images/bios-ui/m-home.webp" alt="Mobile homepage: the poster full width, then the title, showtimes and a full-width Book tickets button" loading="lazy" decoding="async" width="390" height="2540" />
               <span class="sr-only">Open larger view</span>
             </a>
           </div>
-          <span class="iter__num">01</span>
-          <h3 class="iter__title">Showtime</h3>
-          <p class="small-text">The film, its trailer, then cinema, date and time.</p>
         </li>
-        <li class="flow-shot">
-          <div class="media">
-            <a class="zoom-link" href="../assets/images/FLIP_screens/booking-2-seats.png" data-zoom>
-              <img src="../assets/images/FLIP_screens/booking-2-seats.png" alt="Booking step 2: a seat map with free, occupied and VIP seats" loading="lazy" decoding="async" width="1440" height="863" />
-              <span class="zoom-link__hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.8v5.4M7.8 10.5h5.4"/></svg></span>
+        <li class="dec">
+          <div class="dec__text">
+            <span class="iter__num">02 · Showtime</span>
+            <h3 class="dec__title">Every option in view</h3>
+            <p>Three grey Select buttons hid the cinemas, dates and times behind clicks. Now they're all on the page as lists and chips. A time that's almost sold out says so before you pick it, in the only red on the page.</p>
+          </div>
+          <div class="dec__media">
+            <a class="zoom-link media dec__desk" href="../assets/images/bios-ui/02-showtime.webp" data-zoom>
+              <img src="../assets/images/bios-ui/02-showtime.webp" alt="Desktop showtime step: a stepper, the film, three cinemas, a row of dates and a row of times, with the order summary on the right" loading="lazy" decoding="async" width="1440" height="1374" />
+              <span class="sr-only">Open larger view</span>
+            </a>
+            <a class="zoom-link dec__phone" href="../assets/images/bios-ui/m-showtime.webp" data-zoom>
+              <img src="../assets/images/bios-ui/m-showtime.webp" alt="Mobile showtime step with a progress bar, cinemas, dates and times" loading="lazy" decoding="async" width="390" height="946" />
               <span class="sr-only">Open larger view</span>
             </a>
           </div>
-          <span class="iter__num">02</span>
-          <h3 class="iter__title">Seats</h3>
-          <p class="small-text">A seat map, with VIP seats for couples who want privacy.</p>
         </li>
-        <li class="flow-shot">
-          <div class="media">
-            <a class="zoom-link" href="../assets/images/FLIP_screens/booking-3-food-choice.png" data-zoom>
-              <img src="../assets/images/FLIP_screens/booking-3-food-choice.png" alt="Booking step 3: Food and Beverage options as three cards, Pre-order, Order at Cinema and Bring Your Own, each with a Select button" loading="lazy" decoding="async" width="1440" height="900" />
-              <span class="zoom-link__hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.8v5.4M7.8 10.5h5.4"/></svg></span>
+        <li class="dec">
+          <div class="dec__text">
+            <span class="iter__num">03 · Seats</span>
+            <h3 class="dec__title">Your seats stand out</h3>
+            <p>You set the number of tickets right next to the map, and red marks only the seats you've chosen. Taken seats fade back, and the VIP row has its own outline and price in the legend.</p>
+          </div>
+          <div class="dec__media">
+            <a class="zoom-link media dec__desk" href="../assets/images/bios-ui/03-seats.webp" data-zoom>
+              <img src="../assets/images/bios-ui/03-seats.webp" alt="Desktop seat step: a ticket counter set to two and a seat map with two red selected seats" loading="lazy" decoding="async" width="1440" height="1175" />
+              <span class="sr-only">Open larger view</span>
+            </a>
+            <a class="zoom-link dec__phone" href="../assets/images/bios-ui/m-seats.webp" data-zoom>
+              <img src="../assets/images/bios-ui/m-seats.webp" alt="Mobile seat step with a compact seat map" loading="lazy" decoding="async" width="390" height="778" />
               <span class="sr-only">Open larger view</span>
             </a>
           </div>
-          <span class="iter__num">03</span>
-          <h3 class="iter__title">Food</h3>
-          <p class="small-text">Pre-order, order at the cinema, or bring your own.</p>
         </li>
-        <li class="flow-shot">
-          <div class="media">
-            <a class="zoom-link" href="../assets/images/FLIP_screens/booking-4-checkout.png" data-zoom>
-              <img src="../assets/images/FLIP_screens/booking-4-checkout.png" alt="Booking step 4: order summary with two tickets for The Amateur on 9 April at 20:00, a large popcorn and two small colas, a Gold member discount and the subtotal, above a Pay button" loading="lazy" decoding="async" width="1440" height="900" />
-              <span class="zoom-link__hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.8v5.4M7.8 10.5h5.4"/></svg></span>
+        <li class="dec">
+          <div class="dec__text">
+            <span class="iter__num">04 · Food &amp; drinks</span>
+            <h3 class="dec__title">Snacks without a detour</h3>
+            <p>Our three food cards became one switch, with pre-order chosen by default. You add popcorn and drinks straight from the list, and the total next to it updates as you go.</p>
+          </div>
+          <div class="dec__media">
+            <a class="zoom-link media dec__desk" href="../assets/images/bios-ui/04-food-preorder.webp" data-zoom>
+              <img src="../assets/images/bios-ui/04-food-preorder.webp" alt="Desktop food step: a switch with Pre-order now selected and a list of snacks with quantity controls" loading="lazy" decoding="async" width="1440" height="1485" />
+              <span class="sr-only">Open larger view</span>
+            </a>
+            <a class="zoom-link dec__phone" href="../assets/images/bios-ui/m-food.webp" data-zoom>
+              <img src="../assets/images/bios-ui/m-food.webp" alt="Mobile food step with the same switch and snack list" loading="lazy" decoding="async" width="390" height="989" />
               <span class="sr-only">Open larger view</span>
             </a>
           </div>
-          <span class="iter__num">04</span>
-          <h3 class="iter__title">Checkout</h3>
-          <p class="small-text">Tickets, snacks and the member discount in one summary.</p>
+        </li>
+        <li class="dec">
+          <div class="dec__text">
+            <span class="iter__num">05 · Payment</span>
+            <h3 class="dec__title">No surprises at checkout</h3>
+            <p>In the wireframes you saw the price only at the end. Now the order summary follows you through every step, and on the last one the member discount is spelled out before you pay. The button shows the exact amount.</p>
+          </div>
+          <div class="dec__media">
+            <a class="zoom-link media dec__desk" href="../assets/images/bios-ui/05-payment.webp" data-zoom>
+              <img src="../assets/images/bios-ui/05-payment.webp" alt="Desktop payment step: email, a green member discount note and payment methods, with a Pay 22.47 euro button in the summary" loading="lazy" decoding="async" width="1440" height="1418" />
+              <span class="sr-only">Open larger view</span>
+            </a>
+            <a class="zoom-link dec__phone" href="../assets/images/bios-ui/m-payment.webp" data-zoom>
+              <img src="../assets/images/bios-ui/m-payment.webp" alt="Mobile payment step with the order summary on top" loading="lazy" decoding="async" width="390" height="1155" />
+              <span class="sr-only">Open larger view</span>
+            </a>
+          </div>
+        </li>
+        <li class="dec">
+          <div class="dec__text">
+            <span class="iter__num">06 · Confirmed</span>
+            <h3 class="dec__title">A ticket, not a receipt</h3>
+            <p>The wireframes stopped at the Pay button. I added the screen after it: the ticket, your seats and a pick-up code for the snacks. That code is what makes skipping the queue actually work at the bar.</p>
+          </div>
+          <div class="dec__media">
+            <a class="zoom-link media dec__desk" href="../assets/images/bios-ui/07-done.webp" data-zoom>
+              <img src="../assets/images/bios-ui/07-done.webp" alt="Desktop confirmation: You're all set, a ticket with date, time, cinema and seats, and a snack pick-up code BX-4821" loading="lazy" decoding="async" width="1440" height="1188" />
+              <span class="sr-only">Open larger view</span>
+            </a>
+            <a class="zoom-link dec__phone" href="../assets/images/bios-ui/m-done.webp" data-zoom>
+              <img src="../assets/images/bios-ui/m-done.webp" alt="Mobile confirmation with the ticket and pick-up code" loading="lazy" decoding="async" width="390" height="1052" />
+              <span class="sr-only">Open larger view</span>
+            </a>
+          </div>
         </li>
       </ol>
+    </div>
+  </section>
+
+  <!-- ===================== MOBILE ===================== -->
+  <section style="border-top:1px solid var(--line);" aria-labelledby="mobile-title">
+    <div class="container">
+      <h2 class="h2" id="mobile-title">On the phone</h2>
+      <div class="case-prose">
+        <p>Most of the audience would book on a phone, so every screen has a mobile version. The order summary can't sit beside the steps there, so it moved into a bar pinned to the bottom of the screen. It shows the total and the next button, always within thumb reach. A thin bar under the header replaces the stepper. All seven mobile screens are in the prototype at the top.
+      </div>
+      <ul class="phones" aria-label="Mobile booking steps">
+        <li><a class="zoom-link phones__frame" href="../assets/images/bios-ui/m-showtime.webp" data-zoom><img src="../assets/images/bios-ui/m-showtime.webp" alt="Mobile showtime step" loading="lazy" decoding="async" width="390" height="946" /><img class="phones__bar" src="../assets/images/bios-ui/mbar-showtime.webp" alt="" loading="lazy" width="390" height="92" /><span class="sr-only">Open larger view</span></a><span class="small-text">Showtime</span></li>
+        <li><a class="zoom-link phones__frame" href="../assets/images/bios-ui/m-seats.webp" data-zoom><img src="../assets/images/bios-ui/m-seats.webp" alt="Mobile seat step" loading="lazy" decoding="async" width="390" height="778" /><img class="phones__bar" src="../assets/images/bios-ui/mbar-seats.webp" alt="" loading="lazy" width="390" height="92" /><span class="sr-only">Open larger view</span></a><span class="small-text">Seats</span></li>
+        <li><a class="zoom-link phones__frame" href="../assets/images/bios-ui/m-food.webp" data-zoom><img src="../assets/images/bios-ui/m-food.webp" alt="Mobile food step" loading="lazy" decoding="async" width="390" height="989" /><img class="phones__bar" src="../assets/images/bios-ui/mbar-food.webp" alt="" loading="lazy" width="390" height="92" /><span class="sr-only">Open larger view</span></a><span class="small-text">Food &amp; drinks</span></li>
+        <li><a class="zoom-link phones__frame" href="../assets/images/bios-ui/m-payment.webp" data-zoom><img src="../assets/images/bios-ui/m-payment.webp" alt="Mobile payment step" loading="lazy" decoding="async" width="390" height="1155" /><img class="phones__bar" src="../assets/images/bios-ui/mbar-payment.webp" alt="" loading="lazy" width="390" height="92" /><span class="sr-only">Open larger view</span></a><span class="small-text">Payment</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== VISUAL SYSTEM (live HTML specimen) ===================== -->
+  <section style="border-top:1px solid var(--line);" aria-labelledby="system-title">
+    <div class="container">
+      <h2 class="h2" id="system-title">The visual system</h2>
+      <div class="case-prose">
+        <p>The interface stays plain white so the posters bring the colour. Black marks every action. Red is the only accent, and it means one thing: what you've chosen, or what's running out.</p>
+      </div>
+
+      <div class="vs" aria-label="BIOS design tokens and components">
+        <div class="vs__block vs__type">
+          <p class="vs__serif">The Amateur</p>
+          <p class="vs__label">Instrument Serif · film titles, like a poster</p>
+          <p class="vs__sans">Choose your seats</p>
+          <p class="vs__label">Instrument Sans · everything you read and click</p>
+        </div>
+        <ul class="vs__block vs__colors">
+          <li><span class="vs__sw" style="background:#111111"></span><span><b>Ink</b> #111111<br /><small>Text and actions</small></span></li>
+          <li><span class="vs__sw vs__sw--line" style="background:#ffffff"></span><span><b>Paper</b> #FFFFFF<br /><small>Every page</small></span></li>
+          <li><span class="vs__sw" style="background:#f5f4f1"></span><span><b>Surface</b> #F5F4F1<br /><small>Selected rows, seat map</small></span></li>
+          <li><span class="vs__sw" style="background:#c8322b"></span><span><b>Red</b> #C8322B<br /><small>Chosen seats, few left</small></span></li>
+          <li><span class="vs__sw" style="background:#1f7a4d"></span><span><b>Green</b> #1F7A4D<br /><small>Discounts, confirmed</small></span></li>
+        </ul>
+        <div class="vs__block vs__comps">
+          <div class="vs__row">
+            <span class="vs__btn">Book tickets</span>
+            <span class="vs__btn vs__btn--ghost">Watch trailer</span>
+          </div>
+          <div class="vs__row">
+            <span class="vs__chip"><b>17:15</b><small>IMAX</small></span>
+            <span class="vs__chip is-on"><b>20:00</b><small>Dolby</small></span>
+            <span class="vs__chip"><b>22:40</b><small class="vs__few">Few left</small></span>
+          </div>
+          <div class="vs__row vs__seats">
+            <span><i class="vs__seat"></i>Available</span>
+            <span><i class="vs__seat is-on"></i>Selected</span>
+            <span><i class="vs__seat is-taken"></i>Taken</span>
+            <span><i class="vs__seat is-vip"></i>VIP</span>
+          </div>
+        </div>
+      </div>
+      <p class="small-text vs__credit">Film posters belong to their studios and are used only to show the layout. The food photos are AI-generated, and the BIOS logo is a placeholder.</p>
     </div>
   </section>
 
@@ -421,7 +567,7 @@
       <h2 class="h2">What's missing, and what's next</h2>
       <div class="case-prose">
         <p>We never tested the website itself. The card sort checked how people group films, but nobody clicked through the booking flow. Bring your own snacks was our most unusual idea, and it's the one we'd most want to put in front of people, both moviegoers and a cinema that earns money on popcorn.</p>
-        <p>The next step is a high-fidelity version of the booking and food flow, tested with people from the target group.</p>
+        <p>The UI hasn&#39;t been tested either. Now that there&#39;s a clickable prototype, the next step is to watch five people from the target group book a film with it, snacks included, and see where they hesitate.</p>
       </div>
     </div>
   </section>
@@ -447,5 +593,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.0/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.0/ScrollTrigger.min.js"></script>
 <script src="../js/main.js"></script>
+<script src="../js/bios-prototype.js"></script>
 </body>
 </html>
