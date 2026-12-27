@@ -2,7 +2,7 @@
 
 A hand-coded portfolio site — plain HTML, CSS and JavaScript. No framework, no build step, no dependencies. Served as static files on GitHub Pages.
 
-**Live site:** _add the URL here once Pages is switched on_
+**Live site:** [orcasth23rd.github.io/portfolio](https://orcasth23rd.github.io/portfolio/)
 
 ## Structure
 

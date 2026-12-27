@@ -3,12 +3,13 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Marián — UX/UI Designer</title>
-<meta name="description" content="Portfolio of Marián, a UX/UI design student — selected case studies, skills, and contact." />
+<title>Marián Bado — UX/UI Designer</title>
+<meta name="description" content="Portfolio of Marián Bado, a UX/UI design student — selected case studies, skills, and contact." />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="Marián — UX/UI Designer" />
-<meta property="og:description" content="Portfolio of Marián, a UX/UI design student — selected case studies, skills, and contact." />
-<meta property="og:image" content="assets/images/project-02-cover.jpg" />
+<meta property="og:url" content="https://orcasth23rd.github.io/portfolio/" />
+<meta property="og:title" content="Marián Bado — UX/UI Designer" />
+<meta property="og:description" content="Portfolio of Marián Bado, a UX/UI design student — selected case studies, skills, and contact." />
+<meta property="og:image" content="https://orcasth23rd.github.io/portfolio/assets/images/project-02-cover.jpg" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
 <link rel="preload" href="assets/Fonts/AlteHaasGroteskBold.woff2" as="font" type="font/woff2" crossorigin />
@@ -328,6 +329,19 @@
              For a link to the certificate add to the .org line:
              · <a href="assets/certificates/FILE.pdf" target="_blank" rel="noopener">View&nbsp;↗</a> -->
         <ul class="cv-list">
+          <!-- In progress. When finished: put the year in .cv-date instead of
+               the status, and add a "View certificate ↗" .cv-cert__link. -->
+          <li class="cv-row cv-row--logo">
+            <span class="cv-logo cv-logo--text" aria-hidden="true">IBM</span>
+            <div class="cv-cert">
+              <h4>Generative AI for UI/UX Design</h4>
+              <span class="cv-cert__field">Specialization · AI prompting for design work</span>
+              <span class="cv-cert__issuer">IBM · Coursera</span>
+            </div>
+            <div class="cv-when">
+              <span class="cv-date cv-status"><span class="status-dot" aria-hidden="true"></span>In progress</span>
+            </div>
+          </li>
           <li class="cv-row cv-row--logo">
             <span class="cv-logo"><img src="assets/images/logos/thuas.svg" alt="" width="28" height="28" /></span>
             <div class="cv-cert">
@@ -352,7 +366,7 @@
     <!-- Same grid as Education & experience: title on top, then the content
          in the left column, lined up with the timeline above. -->
     <div class="container container--wide contact-panel">
-      <h2 class="h1 section-title contact-panel__title">Let's talk about an internship.</h2>
+      <h2 class="h1 section-title contact-panel__title">Contact me</h2>
 
       <!-- One .contact-row per label + value. Pointing at (or tabbing to) an
            actionable row brings it forward and blurs the others back (CSS).
